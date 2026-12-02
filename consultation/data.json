@@ -1,0 +1,7902 @@
+{
+ "meta": {
+  "labels": {
+   "experience_annees": {
+    "0": "Première fois",
+    "1-2": "1–2 ans",
+    "3-4": "3–4 ans",
+    "5+": "5 ans et +"
+   },
+   "nb_observateurs": {
+    "1-10": "1–10",
+    "11-50": "11–50",
+    "51-100": "51–100",
+    "100-150": "100–150",
+    "200+": "200+"
+   },
+   "geo_type": {
+    "auto": "Automatique",
+    "manuelle": "Saisie manuelle",
+    "non": "Pas nécessaire",
+    "nsp": "Ne sait pas"
+   },
+   "niveau_geo": {
+    "bureau_vote": "Bureau de vote",
+    "commune": "Commune",
+    "departement": "Département",
+    "region": "Région",
+    "national": "National"
+   },
+   "mode_offline": {
+    "critique": "Critique",
+    "secondaire": "Secondaire",
+    "non": "Non",
+    "nsp": "Ne sait pas"
+   },
+   "frequence_signalement": {
+    "continu": "En continu",
+    "quelques_heure": "Quelques fois / heure",
+    "quelques_jour": "Quelques fois / jour",
+    "une_fois": "Une fois / tour"
+   },
+   "alternative_video": {
+    "audio_photo": "Audio + photo",
+    "photo_texte": "Photo + texte",
+    "formulaire": "Formulaire structuré",
+    "video_indispensable": "Vidéo indispensable",
+    "sans_objet": "Sans objet"
+   },
+   "horodatage": {
+    "obligatoire": "Obligatoire, non modifiable",
+    "modifiable": "Modifiable",
+    "non": "Pas nécessaire"
+   },
+   "canal_coordinateurs": {
+    "smartphone": "Smartphone",
+    "ordinateur": "Ordinateur",
+    "les_deux": "Les deux",
+    "nsp": "Ne sait pas"
+   },
+   "qualite_connexion": {
+    "bonne": "Bonne (4G/fibre)",
+    "variable": "Variable selon zones",
+    "faible": "Faible (2G/3G)",
+    "tres_faible": "Très faible (SMS)"
+   },
+   "cout_serveur_max": {
+    "lt10eur": "< 10 €/mois",
+    "lt30eur": "< 30 €/mois",
+    "non_contraint": "Sans contrainte",
+    "nsp": "Ne sait pas"
+   },
+   "priorite_controle": {
+    "critique_auto": "Auto-hébergement obligatoire",
+    "important": "Contrôle préféré",
+    "neutre": "Cloud tiers OK"
+   },
+   "capacite_hebergement": {
+    "equipe_interne": "Équipe interne",
+    "vps_cloud": "Via VPS / cloud",
+    "non": "Non",
+    "nsp": "Ne sait pas"
+   },
+   "echeance_outil": {
+    "lt3mois": "< 3 mois",
+    "lt6mois": "< 6 mois",
+    "lt1an": "< 1 an",
+    "pas_urgent": "Pas urgent"
+   },
+   "dispo_tech_camp": {
+    "dakar": "Présentiel Dakar",
+    "en_ligne": "En ligne",
+    "les_deux": "Les deux",
+    "non": "Indisponible"
+   },
+   "menaces": {
+    "piratage": "Piratage",
+    "coupures_internet": "Coupures internet",
+    "desinformation": "Désinformation",
+    "intimidation_arrestation": "Intimidation / arrestation",
+    "surveillance": "Surveillance",
+    "aucune": "Aucune"
+   },
+   "appareils": {
+    "android_bas_gamme": "Android bas de gamme",
+    "android_milieu_haut": "Android milieu/haut",
+    "iphone": "iPhone",
+    "telephones_basiques": "Téléphones basiques"
+   },
+   "types_alertes": {
+    "push_mobile": "Push mobile",
+    "sms_sortant": "SMS sortant",
+    "email": "Email",
+    "dashboard_badge_son": "Badge / son tableau de bord",
+    "whatsapp_telegram": "WhatsApp / Telegram",
+    "pas_alertes": "Pas d'alertes"
+   },
+   "evenements_alertes": {
+    "incident_critique": "Incident critique",
+    "cluster_geographique": "Cluster géographique",
+    "signalement_preuve": "Signalement avec preuve",
+    "moderation_attente": "Modération en attente",
+    "seuil_incidents_depasse": "Seuil dépassé",
+    "tentative_intrusion": "Tentative d'intrusion"
+   },
+   "types_preuves": {
+    "texte": "Texte",
+    "photo": "Photo",
+    "audio": "Audio",
+    "video": "Vidéo",
+    "document_scanne": "Document scanné",
+    "gps_seul": "GPS seul",
+    "temoignage_structure": "Témoignage structuré"
+   },
+   "visualisations_carto": {
+    "carte_incidents_temps_reel": "Incidents en temps réel",
+    "heatmap_densite": "Heatmap densité",
+    "carte_circo_bureau": "Par circo / bureau",
+    "carte_filtrable": "Carte filtrable",
+    "carte_publique": "Carte publique",
+    "carte_interne": "Carte interne",
+    "dashboard_stats": "Tableau de bord stats"
+   },
+   "canaux_signalement": {
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "sms": "SMS",
+    "formulaire_web": "Formulaire web",
+    "app_mobile_android": "App Android",
+    "email": "Email",
+    "ussd": "USSD",
+    "appel_telephonique": "Appel téléphonique"
+   }
+  },
+  "fonctionnalites": {
+   "1": "Signalement multi-canal",
+   "2": "Géolocalisation automatique",
+   "3": "Carte publique des incidents",
+   "4": "Espace de modération privé",
+   "5": "Formulaire web observateurs",
+   "6": "Preuves texte / photo / audio",
+   "7": "Mode hors-ligne",
+   "8": "Alertes temps réel",
+   "9": "Tableau de bord statistiques",
+   "10": "Export des données",
+   "11": "Multilingue",
+   "12": "USSD / SMS basique",
+   "13": "App mobile Android",
+   "14": "Adaptable à d’autres contextes",
+   "15": "Multi-organisations",
+   "16": "Sécurité et chiffrement"
+  },
+  "tests_exclus": 9,
+  "total_brut": 54,
+  "extrait": "2026-09-14"
+ },
+ "reponses": [
+  {
+   "id": 14,
+   "date": "2026-07-27",
+   "org": "Organisation · Tchad n°1",
+   "type_org": [
+    "OSC nationale",
+    "Civic tech"
+   ],
+   "role": null,
+   "pays": "Tchad",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Commune",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord",
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Par circo / bureau",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Formulaire web",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Les données sont dispersées sur plusieurs plateformes \nL'absence d'un système intégré de vérification et validation \nLa connectivité internet est parfois faible et instable",
+   "outil_ideal": "Smartphones et ordinateur",
+   "besoins_critiques": "Starlink \nSite internet \nKobo",
+   "contraintes_nationales": "Accès à l'information, risque lié à la recherche d'informations et moyens roulants...",
+   "prochain_scrutin": "Élections présidentielles 2031",
+   "besoins_cybersecurite": "Protection contre la surveillance et accès sécurisé pour les observateurs en zone à risques",
+   "remarques": "R.A.S",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Autre",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Arabe tchadien",
+    "Sara madjingay",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "date": "2026-07-31",
+   "org": "Organisation · Zimbabwe n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Zimbabwe",
+   "pays_deduit": true,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord",
+    "Push mobile",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Heatmap densité",
+    "Incidents en temps réel",
+    "Par circo / bureau",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "USSD"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 2,
+   "problemes_top3": "NEMO and Apollo",
+   "outil_ideal": "One such as the Vote Monitor App powered by Commit Global or Apoloo ny NDI",
+   "besoins_critiques": "developers, training",
+   "contraintes_nationales": "CYBER SECURITY ACT IN ZIMBABWE",
+   "prochain_scrutin": "zimbawe 2030 elections",
+   "besoins_cybersecurite": "",
+   "remarques": "none",
+   "outils": [
+    {
+     "outil": "Autre",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Shona",
+    "Anglais",
+    "Ndebele"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "date": "2026-07-31",
+   "org": "Organisation · Afrique australe n°1",
+   "type_org": [
+    "Autre"
+   ],
+   "role": null,
+   "pays": "Afrique australe",
+   "pays_deduit": true,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "11–50",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Ordinateur",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord"
+   ],
+   "evenements_alertes": [
+    "Incident critique"
+   ],
+   "types_preuves": [
+    "Photo",
+    "Texte"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel",
+    "Par circo / bureau",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Formulaire web",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Network challenges in remote areas , Data security  and internet shut downs",
+   "outil_ideal": "The one that observers send coded sms  which will translate as answered form on the dash board",
+   "besoins_critiques": "Offline functionality \nencrypted communications",
+   "contraintes_nationales": "Monitoring by  state security",
+   "prochain_scrutin": "South Africa Municipal Elections November 2026",
+   "besoins_cybersecurite": "We need encrypted Communications \nProtections against surveillance \nProtection from Hacking",
+   "remarques": "Security is of high priority to us and offline functionality",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "SMS",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Anglais"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "date": "2026-08-03",
+   "org": "Organisation · Soudan du Sud n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Soudan du Sud",
+   "pays_deduit": true,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Cluster géographique",
+    "Incident critique",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Heatmap densité",
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Poor internet & power connectivity, insecurity in most parts of the country and natural calamaities.",
+   "outil_ideal": "Google document, and an AI chatbot still under development",
+   "besoins_critiques": "Data management skills",
+   "contraintes_nationales": "Insecurity and monitoring by the government security agents.",
+   "prochain_scrutin": "December 2026",
+   "besoins_cybersecurite": "Yes, protection against surveillance, secure access for observers in high-risk areas.",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "principal"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Anglais",
+    "Arabe de Juba"
+   ],
+   "prio": []
+  },
+  {
+   "id": 18,
+   "date": "2026-08-05",
+   "org": "Organisation · Soudan du Sud n°2",
+   "type_org": [
+    "Mouvement jeunes"
+   ],
+   "role": null,
+   "pays": "Soudan du Sud",
+   "pays_deduit": true,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "200+",
+   "geo_type": "Ne sait pas",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Une fois / tour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 1 an",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Désinformation"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique"
+   ],
+   "types_preuves": [
+    "Texte"
+   ],
+   "visualisations_carto": [
+    "Carte publique"
+   ],
+   "canaux_signalement": [
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "1. Scattered information – Important messages, documents, and announcements quickly get buried in chats, making them difficult to find later.\n2. Limited verification and moderation – It is easy for misinformation, fake news, and unverified content to spread rapidly before it can be corrected.\n3. Poor organization for large groups – Managing discussions, assigning tasks, tracking decisions, and following up on action points is difficult because conversations are linear and easily become cluttered.",
+   "outil_ideal": "The ideal tool should be a secure, user-friendly, and low-bandwidth collaboration platform designed for civil society organizations, election observers, and youth networks. It should provide end-to-end encrypted messaging, secure file sharing, and strong user authentication to protect sensitive communications. The platform should support offline data collection with automatic synchronization when connectivity is restored, making it suitable for remote and underserved areas.\n\nIt should also include mapping and geolocation features, incident reporting with photo and video uploads, verification workflows to reduce misinformation, and role-based access controls for administrators, coordinators, and field observers. Integration with WhatsApp and SMS would improve accessibility, while multilingual support (including English, Arabic, and local languages) would make it more inclusive.\n\nThe tool should be lightweight, affordable, easy to deploy, and capable of generating real-time dashboards, reports, and analytics to support evidence-based decision-making, coordination, and rapid response during elections, civic engagement, and community monitoring activities.",
+   "besoins_critiques": "1. Secure Communication & Cybersecurity – End-to-end encrypted messaging, two-factor authentication, secure file sharing, and protection against hacking, surveillance, and misinformation.\n2. Offline Data Collection & Real-Time Reporting – A reliable system for collecting field reports, photos, videos, and GPS locations that works offline and synchronizes automatically when internet connectivity is available.\n3. Centralized Information Management & Verification – A platform that organizes data, verifies reports, maps incidents, provides real-time dashboards, and enables collaboration between administrators, coordinators, and field observers to support informed decision-making.",
+   "contraintes_nationales": "South Sudan faces several national constraints that affect the effective use of technology. These include limited internet coverage and unreliable electricity, particularly in rural areas; high costs of mobile data and digital devices; low levels of digital literacy; cybersecurity risks such as misinformation, hacking, and online harassment; and limited access to secure digital infrastructure. In addition, insecurity and poor transport networks make it difficult for field observers and civil society organizations to collect, verify, and transmit information in real time. Any technology solution should therefore be affordable, secure, mobile-friendly, low-bandwidth, and capable of functioning offline with later synchronization.",
+   "prochain_scrutin": "We require the tool to support election observation, incident reporting, civic engagement, and secure communication throughout the pre-election, election-day, and post-election phases. The platform will help observers and civil society organizations collect, verify, map, and report electoral information in real time, particularly in remote and high-risk areas with limited connectivity.",
+   "besoins_cybersecurite": "Yes. Our organization requires end-to-end encrypted communications to protect sensitive discussions, secure access for members and observers working in high-risk or remote areas, and protection against surveillance, hacking, phishing, and account takeovers. We also need secure file sharing, strong identity verification for administrators, two-factor authentication, and digital security training for members to help prevent misinformation, impersonation, and unauthorized access to our communication channels. These measures are essential for safeguarding participants and maintaining the integrity of our activities.",
+   "remarques": "Given the realities in South Sudan, technology solutions should be designed for low-resource environments. Offline functionality, low-bandwidth operation, and mobile-first design are essential due to unreliable internet and electricity. The platform should also support local languages where possible, provide strong security and privacy protections for users in sensitive environments, and include digital",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Anglais",
+    "Arabe"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 1,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "date": "2026-08-05",
+   "org": "Organisation · Soudan du Sud n°3",
+   "type_org": [
+    "Civic tech",
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Soudan du Sud",
+   "pays_deduit": true,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Cloud tiers OK",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord",
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "Telegram",
+    "USSD",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Expensive internet connectivity and a lack of motivation from volunteer human monitors",
+   "outil_ideal": "It would be user-friendly and open-source, fostering transparency and collaboration among diverse communities while strengthening democratic processes through civic education and data-driven election monitoring.",
+   "besoins_critiques": "real-time data monitoring to track electoral activities as they happen, customizable alert systems to quickly flag irregularities or important developments, and seamless scalability to handle varying volumes of data and users across diverse locations",
+   "contraintes_nationales": "Our major constraints would be the human resources support required, especially finances to facilitate the observers we plan to deploy.",
+   "prochain_scrutin": "South Sudan National Elections, December 2026",
+   "besoins_cybersecurite": "We'll need support first in training on cybersecurity then access to tools like VPN",
+   "remarques": "Primarily the availability of the platform in Arabic language",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Anglais",
+    "Arabe de Juba",
+    "Arabe classique"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "date": "2026-08-07",
+   "org": "Organisation · Namibie n°1",
+   "type_org": [
+    "Autre"
+   ],
+   "role": null,
+   "pays": "Namibie",
+   "pays_deduit": true,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Automatique",
+   "niveau_geo": "Commune",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Une fois / tour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Pas nécessaire",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique"
+   ],
+   "types_preuves": [
+    "Photo",
+    "Texte",
+    "Témoignage structuré"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Email",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Youth not having smart phones or airtime.",
+   "outil_ideal": "-smart phones\n-wifi\n-portable toggles for data",
+   "besoins_critiques": "-secure connections\n-smart phones\n-data access",
+   "contraintes_nationales": "-weak internet access in some areas\n-little affordability of smart phones to youth \n-no data or wifi connection of youth",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "Thank you for sharing this platform. If you want to invite us to \nyour engagements please contact me on my email. Our election\nobservers and organisation would appreciate the exchange and learnings.",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Anglais",
+    "Afrikaans",
+    "Oshiwambo"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "date": "2026-08-10",
+   "org": "Organisation · Mali n°1",
+   "type_org": [
+    "OSC nationale",
+    "Civic tech",
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Mali",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 1 an",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord",
+    "Email",
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Cluster géographique",
+    "Incident critique",
+    "Modération en attente",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Formulaire web",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 2,
+   "problemes_top3": "Mauvaise connectivité.",
+   "outil_ideal": "Un formulaire sécurisé permettant à notre équipe de contrôler et de traiter les informations.",
+   "besoins_critiques": "Formation, conception et où d'hébergement.",
+   "contraintes_nationales": "Des formulaires opérationnelles offline",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Débutant",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Bambara",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "date": "2026-08-19",
+   "org": "Organisation · Mali n°2",
+   "type_org": [
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Mali",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "11–50",
+   "geo_type": "Automatique",
+   "niveau_geo": "Région",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant"
+   ],
+   "evenements_alertes": [
+    "Modération en attente",
+    "Seuil dépassé",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Mauvaise connectivité\nDonnées dispersées\nPas de cartographie",
+   "outil_ideal": "Plateforme web sécurisée plus un signalement par SMS/WhatsApp, avec carte interactive publique et espace de modération privé. Simple, fiable, adaptée aux faibles connexions, et protégeant les lanceurs d'alerte.",
+   "besoins_critiques": "Signalement multi-canal (SMS, WhatsApp, web) pour inclure tout le monde.\nEspace modération privé, pour vérifier avant publication.\n⁠Carte interactive publique, pour le plaidoyer et la transparence.",
+   "contraintes_nationales": "Faible connexion Internet: nécessitant un mode hors-ligne plus SMS\nRisques de censure/répression: chiffrement, anonymat, hébergement externe\nDiversité linguistique: interface multilingue",
+   "prochain_scrutin": "Élections législatives Mali",
+   "besoins_cybersecurite": "Doit garantir la protection des données et nous prévenir sur les risques des doublons.",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "jamais"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Bambara",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "date": "2026-08-21",
+   "org": "Organisation · Bénin n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Bénin",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut",
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "1. Données dispersées\n2. Retard dans le relais des informations\n3. Moyens limités",
+   "outil_ideal": "Application",
+   "besoins_critiques": "Moyens financiers\nFormations\nAndroid",
+   "contraintes_nationales": "Coupure d'internet \nZone non couverture par le réseau GSM",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "chiffrement des communications",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "jamais"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Tofingbé",
+    "Fon",
+    "Goun"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "date": "2026-08-21",
+   "org": "Organisation · Sénégal n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "11–50",
+   "geo_type": "Pas nécessaire",
+   "niveau_geo": "Région",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Modération en attente"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte"
+   ],
+   "visualisations_carto": [],
+   "canaux_signalement": [
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Manque de connexion Internet \nVérification physique seulement\nMauvaise connectivité",
+   "outil_ideal": "Formation h",
+   "besoins_critiques": "Smartphone haut niveau\nTablette. Connexion Internet haut débit",
+   "contraintes_nationales": "Connexion de qualité faible\nConnectivité\nManque de moyens logistique pour le scrutin",
+   "prochain_scrutin": "Élections législatives et locales, 2026 et 2027",
+   "besoins_cybersecurite": "Formation",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Pulaar",
+    "Wolof"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "date": "2026-08-21",
+   "org": "Organisation · Somalie n°1",
+   "type_org": [
+    "Civic tech",
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Somalie",
+   "pays_deduit": true,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Commune",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "GPS seul",
+    "Photo",
+    "Texte"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "1.Scattered and disconnected data - Information is spread across WhatsApp, SMS, Telegram, Google Sheets, and in-house applications, making it difficult to have one reliable, up-to-date view of beneficiaries, cases, and activities.\n2. Limited verification and data quality - It is difficult to consistently verify information, avoid duplicate records, and ensure that data collected through different channels is accurate and complete.\n3. Connectivity and field usability challenges - Poor or unreliable internet connectivity can make cloud-based tools difficult to use in the field, while having multiple tools also creates complexity for staff and community workers.",
+   "outil_ideal": "A secure, simple, integrated and low-bandwidth digital platform that brings together data currently scattered across WhatsApp, SMS, Telegram, Google Sheets and in-house applications. It should provide a single secure database with role-based access, strong encryption, beneficiary/case verification, offline or low-connectivity functionality, secure data sharing, mapping where appropriate, and reliable backups. The platform should be easy for both technical and non-technical field staff to use, while protecting sensitive information and the identities of beneficiaries and staff working in high-risk environments.",
+   "besoins_critiques": "1.\tSecure and centralized data management – One platform to securely manage and integrate data currently spread across WhatsApp, SMS, Telegram, Google Sheets, and in-house systems.\n2.\tOffline/low-connectivity functionality – Tools that allow field teams to collect, access, and update information securely even with limited or unreliable internet connectivity.\n3.\tData protection and secure communication – Strong encryption, role-based access, user authentication, secure information sharing, and protection of sensitive beneficiary and staff information.",
+   "contraintes_nationales": "•\tLimited and uneven digital infrastructure, including access to reliable electricity, suitable devices, and stable network coverage.\n•\tDigital security and privacy risks, requiring careful protection of sensitive beneficiary, staff, and operational information.\n•\tDifferent levels of digital literacy among staff and field partners, creating a need for simple, user-friendly tools with minimal training requirements.\n•\tSecurity and access challenges in high-risk areas, which can affect staff mobility, communication, and the safe collection and storage of sensitive information.",
+   "prochain_scrutin": "Somalia’s upcoming electoral process, including voter registration, civic engagement, and election observation activities, as applicable to the organization’s areas of operation.",
+   "besoins_cybersecurite": "1. Secure and encrypted communications - Protect sensitive conversations and beneficiary information shared through WhatsApp, SMS, Telegram, and other channels, particularly for sensitive cases.\n2. Strong access controls and data protection - Ensure that only authorized staff can access sensitive records, with role-based permissions, secure authentication, and protection against unauthorized access or data leaks.\n3. Protection for field teams and at-risk communities - Minimize the exposure of staff, beneficiaries, and partners by protecting identities and sensitive location/case information, especially when working in high-risk or insecure areas.\n4. Secure data storage and backup - Safeguard information stored in Google Sheets and in-house systems through encryption, regular backups, and secure recovery procedures.\n5. Secure low-connectivity workflows - Enable staff to collect and access essential information securely even when internet connectivity is limited, without creating unprotected local copies of sensitive data.",
+   "remarques": "The platform should be adapted to the Somali context, particularly the challenges of limited and unreliable connectivity, varying digital literacy, and operating in sensitive or high-risk environments. Offline/low-bandwidth functionality, secure data collection and communication, strong user access controls, data verification, and secure storage are especially important. The tool should also be simple enough for field observers and community-based teams to use with minimal training.",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Somali",
+    "Anglais"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "date": "2026-08-21",
+   "org": "Organisation · Sénégal n°2",
+   "type_org": [
+    "Civic tech",
+    "Mouvement jeunes"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte publique",
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Problème de connectivité \nAbsences de moyens logistiques \nDéfaut d'accès aux données électoraux",
+   "outil_ideal": "Outlook et outils informatiques et méthode de gestion de leur usage",
+   "besoins_critiques": "Connectivité de haut débit \nOutils adaptés aux zones",
+   "contraintes_nationales": "Sécurité numérique et authenticité des données personnelles",
+   "prochain_scrutin": "Plutard janvier 2027",
+   "besoins_cybersecurite": "Besoin de capacitation et de renforcement en sécurité numérique",
+   "remarques": "C'est une très grande opportunité pour la démocratie participative et la bonne gouvernance de la transparence du scrutin",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "principal"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Autre",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Wolof",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "date": "2026-08-21",
+   "org": "Organisation · Sénégal n°3",
+   "type_org": [
+    "Média citoyen"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Département",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android milieu/haut",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Photo",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "",
+   "outil_ideal": "On a plus besoin de moyens pour gérer la couverture des élections. É tant que média citoyen , on veut être en mesure de faire notre travail convenablement.",
+   "besoins_critiques": "On a besoin de moyen logistique surtout .",
+   "contraintes_nationales": "On a pas de problèmes majeurs au Sénégal en tant que reporter mais parfois il est difficile de couvrir l'ensemble des bureaux de vote du pays.",
+   "prochain_scrutin": "Élections locales 2027",
+   "besoins_cybersecurite": "Nous avons besoins surtout de formation pour mieux face à ces genres de situation.",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Wolof",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 2,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "date": "2026-08-21",
+   "org": "Organisation · Guinée n°1",
+   "type_org": [
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Guinée",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Ordinateur",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 1 an",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Document scanné",
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Mauvaise connectivité \nMauvaise gestion des données \nPas de sécurité",
+   "outil_ideal": "Kobokollect",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "date": "2026-08-21",
+   "org": "Organisation · Mauritanie n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Mauritanie",
+   "pays_deduit": true,
+   "experience_annees": "3–4 ans",
+   "nb_observateurs": "11–50",
+   "geo_type": "Automatique",
+   "niveau_geo": "Région",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Document scanné",
+    "Photo"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Mauvaise connectivité\nPas securisé\nPas de verification",
+   "outil_ideal": "Application concise à être utiliser même sans connection internet.",
+   "besoins_critiques": "Sécurité des données \nHébergement des données sécurisées \nAppareils resistants",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "Elections municipales et legislatives 2027",
+   "besoins_cybersecurite": "Protection renforcée de nos données",
+   "remarques": "J'estime que l'essentiel est déjà dans ce formulaire.",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Hassaniya",
+    "Poulaar",
+    "Soninké"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "date": "2026-08-22",
+   "org": "Organisation · Mali n°3",
+   "type_org": [
+    "Mouvement jeunes"
+   ],
+   "role": null,
+   "pays": "Mali",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "SMS",
+    "Telegram",
+    "USSD",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Pas de sécurité ;pas de vérification ;mauvaise connectivité",
+   "outil_ideal": "ODK Collect",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "date": "2026-08-22",
+   "org": "Organisation · Bénin n°2",
+   "type_org": [
+    "OSC nationale",
+    "Civic tech"
+   ],
+   "role": null,
+   "pays": "Bénin",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "1–10",
+   "geo_type": "Pas nécessaire",
+   "niveau_geo": "Commune",
+   "mode_offline": "Non",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation"
+   ],
+   "appareils": [
+    "iPhone"
+   ],
+   "types_alertes": [
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Formulaire web",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Non vérification\nMauvaise connectivitét\nTrop complexe",
+   "outil_ideal": "Outil d’Observation Électorale Citoyenne – Infoblog\n\nVision\nUn instrument numérique panafricain, conçu pour renforcer la transparence, la participation citoyenne et la confiance dans les processus démocratiques. Porté par Infoblog, il incarne l’engagement de la société civile africaine pour une gouvernance inclusive et responsable.\n\nCaractéristiques principales\n- Plateforme modulaire : adaptable selon les besoins (élections, droits humains, suivi environnemental, gestion de crises).  \n- Communauté panafricaine : développée et maintenue par des acteurs locaux, garantissant souveraineté numérique et innovation collaborative.  \n- Interface citoyenne : intuitive, multilingue, accessible sur mobile et web, favorisant l’inclusion des jeunes, des femmes et des populations rurales.  \n- Collecte et analyse de données : intégration de formulaires sécurisés, cartographie en temps réel, tableaux de bord interactifs.  \n- Transparence et vérification : mécanismes de fact-checking et de validation communautaire pour lutter contre la désinformation.  \n- Interopérabilité : connectable avec d’autres outils civiques, ONG et institutions pour un partage fluide des informations.  \n\nObjectifs\n- Renforcer la démocratie : garantir des élections crédibles et inclusives.  \n- Promouvoir les droits humains : surveiller et signaler les violations.  \n- Soutenir la résilience communautaire : offrir un outil de suivi en cas de crises sociales, sanitaires ou environnementales.  \n- Encourager l’innovation locale : stimuler la créativité des développeurs africains et la coopération transnationale.",
+   "besoins_critiques": "1. Infrastructure sécurisée\n- Hébergement robuste et résilient, capable de supporter un trafic massif lors des périodes électorales.  \n- Protocoles de chiffrement avancés pour protéger les données sensibles des citoyens et des observateurs.  \n- Systèmes de sauvegarde et de redondance pour éviter toute perte d’information en cas de panne ou d’attaque.  \n\n2. Collecte et traitement des données  \n- Outils mobiles et web pour saisir rapidement les observations sur le terrain.  \n- Intégration de la géolocalisation et de la cartographie en temps réel pour visualiser les incidents.  \n- Algorithmes d’analyse et de visualisation (tableaux de bord, graphiques interactifs) pour transformer les données brutes en informations exploitables.  \n\n 3. Interopérabilité et modularité\n- Architecture ouverte et modulaire permettant aux organisations locales d’ajouter ou retirer des fonctionnalités selon leurs besoins (élections, droits humains, environnement, crises).  \n- API et connecteurs pour échanger des données avec d’autres plateformes civiques, ONG ou institutions.  \n- Compatibilité multi‑langues et multi‑supports (ordinateurs, smartphones, SMS) pour garantir l’inclusion.",
+   "contraintes_nationales": "Cadre légal et réglementaire\nRespect des lois électorales et des règles de la Commission Électorale Nationale.\nConformité aux réglementations sur la protection des données personnelles et la cybersécurité.\nAnticipation des restrictions possibles sur l’usage des TIC en période électorale (coupures d’internet, limitations des réseaux sociaux).",
+   "prochain_scrutin": "Les élections Générales au Bénin en 20233",
+   "besoins_cybersecurite": "Pas Bésoin",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Fongbé",
+    "Bariba"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "date": "2026-08-22",
+   "org": "Organisation · Tchad n°2",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Tchad",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "200+",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Email",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Document scanné",
+    "Photo",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Email",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Mauvaise connectivité \nPas de cartographie \nTrop complexe",
+   "outil_ideal": "Ordinateur portable, téléphone, power bank et routeur",
+   "besoins_critiques": "Téléphone portable et Connexion internet",
+   "contraintes_nationales": "La qualité de la connexion internet",
+   "prochain_scrutin": "Élections sénatoriales, date non fixée encore",
+   "besoins_cybersecurite": "Formation sur la cyber criminalité, comment protéger ses données numériques et décoder les signaux.",
+   "remarques": "Former, outiller et accompagner les observateurs, c'est mon souhait",
+   "outils": [
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Arabe",
+    "Ngambaye"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "date": "2026-08-22",
+   "org": "Organisation · Tchad n°3",
+   "type_org": [
+    "Mouvement jeunes",
+    "Autre"
+   ],
+   "role": null,
+   "pays": "Tchad",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "11–50",
+   "geo_type": "Automatique",
+   "niveau_geo": "Département",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Pas nécessaire",
+   "canal_coordinateurs": "Ne sait pas",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Cloud tiers OK",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Email",
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte publique"
+   ],
+   "canaux_signalement": [
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 1,
+   "problemes_top3": "Coupure de connexion",
+   "outil_ideal": "Téléphone sécurisé",
+   "besoins_critiques": "Réseaux connexion",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "En cours",
+   "besoins_cybersecurite": "Oui des téléphones hyper sécurisés",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Anglais",
+    "Arabe"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "date": "2026-08-22",
+   "org": "Organisation · Soudan du Sud n°4",
+   "type_org": [
+    "Mouvement jeunes"
+   ],
+   "role": null,
+   "pays": "Soudan du Sud",
+   "pays_deduit": true,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Automatique",
+   "niveau_geo": "National",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Email",
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Modération en attente",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "mauvaise connectivité\n\nTres peu de jeunes ont acces aux internet\n\npas de cartographie",
+   "outil_ideal": "kobocollet et WhatsApp",
+   "besoins_critiques": "Mettre aujour les donnee",
+   "contraintes_nationales": "Infastruture et securite",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "Les personnes en cas d'indicap et le taux de alphabetisation est trop eleve",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Anglais",
+    "Arabe de djouba",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "date": "2026-08-22",
+   "org": "Organisation · Bénin n°3",
+   "type_org": [
+    "Média citoyen"
+   ],
+   "role": null,
+   "pays": "Bénin",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Vidéo indispensable",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Texte",
+    "Témoignage structuré"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Mauvaise connectivité \nPas de vérification \nPas de cartographie",
+   "outil_ideal": "Tout outil pouvant servir à un bon travail",
+   "besoins_critiques": "iPhone",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Chiffrement de communication \nAccès sécurisé pour les observateurs en zone à risques",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "jamais"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 2,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "date": "2026-08-22",
+   "org": "Organisation · Nigéria n°1",
+   "type_org": [
+    "Civic tech",
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Nigéria",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [],
+   "types_preuves": [
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "",
+   "outil_ideal": "we are building a WhatsApp Chatbot named Kuri'a AI Monitor v1.0. By combining voice technology, local languages and verified data, this tool will allow citizens to participate, report and access reliable electoral information without needing advanced digital literacy.",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "jamais"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "date": "2026-08-22",
+   "org": "Organisation · Côte d'Ivoire n°1",
+   "type_org": [
+    "OSC nationale",
+    "Média citoyen"
+   ],
+   "role": null,
+   "pays": "Côte d'Ivoire",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "11–50",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord",
+    "Email",
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Modération en attente",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Incidents en temps réel",
+    "Par circo / bureau",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": ". Données collectées sur le terrain dispersées et difficiles à centraliser.\n2. Manque d’outils de cartographie et de vérification rapide des incidents signalés.\n3. Mauvaise connectivité Internet dans certaines zones, rendant difficile la remontée des informations en temps réel.",
+   "outil_ideal": "des Smartphones",
+   "besoins_critiques": "1. Une plateforme centralisée de collecte, de vérification et d’analyse des données électorales en temps réel.\n2. Un système de cartographie permettant de géolocaliser et visualiser rapidement les incidents signalés.\n3. Une application sécurisée fonctionnant même avec une faible connexion Internet, avec possibilité de collecte hors ligne et de synchronisation ultérieure.",
+   "contraintes_nationales": "En Côte d’Ivoire, les principales contraintes sont la faible couverture Internet dans certaines zones rurales, les difficultés d’accès à certaines localités, la nécessité de protéger les données sensibles des observateurs et des citoyens, ainsi que la circulation rapide de fausses informations sur les réseaux sociaux pendant les périodes électorales.",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Malinke",
+    "Dida"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "date": "2026-08-22",
+   "org": "Organisation · Niger n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Niger",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Non",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Ne sait pas",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Indisponible",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Le manque d internet",
+   "outil_ideal": "Qui peut fonctionner en ligne comme hors lugne",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 1,
+     "nn": true
+    },
+    {
+     "f": 13,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 14,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": null,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "date": "2026-08-22",
+   "org": "Organisation · Mali n°4",
+   "type_org": [
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Mali",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Vidéo indispensable",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Email",
+    "Push mobile",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Modération en attente",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte publique"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "USSD",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 2,
+   "problemes_top3": "",
+   "outil_ideal": "whatsApp, telegram",
+   "besoins_critiques": "ordinateur, connexion fiable, outils innovants",
+   "contraintes_nationales": "Désinformations",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Formation en chiffrement des communications, protection contre la surveillance, accès sécurisé pour les observateurs en zone à risque",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "date": "2026-08-22",
+   "org": "Organisation · Tchad n°4",
+   "type_org": [
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Tchad",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "SMS sortant"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte publique"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Mauvaise connexion",
+   "outil_ideal": "",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 1,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 14,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "date": "2026-08-22",
+   "org": "Organisation · Tchad n°5",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Tchad",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "11–50",
+   "geo_type": "Automatique",
+   "niveau_geo": "National",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "GPS seul",
+    "Photo",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 1,
+   "problemes_top3": "Problème de connectivité\nProblème d'accès à l'énergie\nPas de cartographie",
+   "outil_ideal": "Plateforme interactive sans internet",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "date": "2026-08-22",
+   "org": "Organisation · RDC n°1",
+   "type_org": [
+    "OSC nationale",
+    "Mouvement jeunes"
+   ],
+   "role": null,
+   "pays": "RDC",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "51–100",
+   "geo_type": "Automatique",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Faible (2G/3G)",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 1 an",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Badge / son tableau de bord",
+    "Email",
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte interne",
+    "Carte publique",
+    "Heatmap densité",
+    "Incidents en temps réel",
+    "Par circo / bureau",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "1. Pas de cartographie \n2. Mauvaise connectivité\n3. Manque d'application de collecte d'informations",
+   "outil_ideal": "Une application pour le suivi des élections à temps réel en ligne et hors ligne",
+   "besoins_critiques": "Une sécurité renforcée aux cybermenaces",
+   "contraintes_nationales": "Le manque de connectivité en période des élections",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "principal"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Swahili",
+    "Lingala"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "date": "2026-08-22",
+   "org": "Organisation · Sénégal n°4",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "SMS"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Mauvaise connectivité",
+   "outil_ideal": "L’idéal, c’est de disposer de moyens matériels et financiers pour mener à bien les missions",
+   "besoins_critiques": "Droits humains, élections, gestion de crise, suivi environnemental",
+   "contraintes_nationales": "Manque de moyens",
+   "prochain_scrutin": "Locales Sénégal",
+   "besoins_cybersecurite": "Besoin de renforcer les capacités de nos observateurs",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Wolof",
+    "Pulaar",
+    "Sérère"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "date": "2026-08-23",
+   "org": "Organisation · Congo-Brazzaville n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Congo-Brazzaville",
+   "pays_deduit": true,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "1–10",
+   "geo_type": "Pas nécessaire",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Une fois / tour",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Pas nécessaire",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Très faible (SMS)",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Email",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Texte",
+    "Témoignage structuré"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "Formulaire web"
+   ],
+   "importance_legerete": 2,
+   "niveau_maturite_num": 1,
+   "problemes_top3": "1. Utilisons principalement des fiches d'observation\n2. Non utilisation de WhatsApp en raison de l'interruption d'Internet\n3. Problème de mobilité faute de moyen de transport approprié",
+   "outil_ideal": "L'outil idéal serait le smartphone de type \"Tesla\", à bas prix, munis de quelques applications de base (WhatsApp, Signal, Télégram, ...), afin de contourner les problèmes récurrents d'interruption d'internet le jour du scrutin.",
+   "besoins_critiques": "1. Nous avons surtout besoin de chiffrement de nos communications;\n2. Besoin de smartphones de type Tesla (si possible)",
+   "contraintes_nationales": "Il arrive souvent que nos agents observateurs soient victimes d'intimidations et de menaces allant jusqu'à se faire déposséder des procès-verbaux ainsi que des formulaires de transcription des résultats provisoires du scrutin par des éléments de la force publique, dans les circonscriptions présumées hostiles au candidat du pouvoir.",
+   "prochain_scrutin": "Élections présidentielles au Congo Brazzaville en 2031",
+   "besoins_cybersecurite": "1. Nous avons besoin de chiffrement de nos communications;\n2. Nous avons besoin de protection contre la surveillance",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "Autre",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Kikongo",
+    "Lingala"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "date": "2026-08-23",
+   "org": "Organisation · Côte d'Ivoire n°2",
+   "type_org": [
+    "OSC nationale",
+    "Média citoyen",
+    "Civic tech",
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Côte d'Ivoire",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "National",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 1 an",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Désinformation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "",
+   "outil_ideal": "simple et accessible pour des zones avec une faible couverture internet",
+   "besoins_critiques": "",
+   "contraintes_nationales": "Manipulation de l'information (FIMI), Accès à l'information d'intérêt public limités",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "formation",
+   "remarques": "la CEI à été dissout actuellement et le nouvel organes de gestion des élections est en cours de réflexion, on ne peut pas savoir l'impact que cette organes aura sur les prochaines échéances et nous sommes spécialisé dans la couverture factchecking des élections, a prendre en compte pour la collecte des informations en lien avec la manipulation des informations.",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français",
+    "Bambara",
+    "Baoulé"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "date": "2026-08-23",
+   "org": "Organisation · RDC n°2",
+   "type_org": [
+    "OSC nationale",
+    "Autre"
+   ],
+   "role": null,
+   "pays": "RDC",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "11–50",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte filtrable",
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Le probleme de connexion avec whatsapp \nLe long formulaire avec kobotoolbox\nEt les autres ne sont pas inclusifs et accessibles pour personnes handicapées",
+   "outil_ideal": "Tous les outils sont bons il suffit de les rendre inclusifs au handicap et les sensibiliser",
+   "besoins_critiques": "Materiels adaptée aux personnes aveugles\nConnexion internet\nComment signaler en ayant un handicap",
+   "contraintes_nationales": "Ignorer le contexte local donc dans la communauté",
+   "prochain_scrutin": "2028 RDC",
+   "besoins_cybersecurite": "Les materiels et la connexion internet",
+   "remarques": "Oui l’adaptation pour personnes sourdes et aveugles mais moi repondante je n’ai pas ces problèmes là",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Langue officiel francais",
+    "Langue des signes",
+    "Swahili"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 1,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 1,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "date": "2026-08-23",
+   "org": "Organisation · Congo-Brazzaville n°2",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Congo-Brazzaville",
+   "pays_deduit": true,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "100–150",
+   "geo_type": "Automatique",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Pas nécessaire",
+   "canal_coordinateurs": "Ordinateur",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android bas de gamme"
+   ],
+   "types_alertes": [
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Modération en attente"
+   ],
+   "types_preuves": [
+    "Document scanné",
+    "Photo",
+    "Texte"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Carte publique",
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Email",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 5,
+   "problemes_top3": "Fiabilité des données",
+   "outil_ideal": "Ordinateur portable et tablettes",
+   "besoins_critiques": "Tablettes",
+   "contraintes_nationales": "Rétrécissement de l'espace civique",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Sécurité numérique",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "date": "2026-08-24",
+   "org": "Organisation · Sénégal n°5",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Commune",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "< 10 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "Document scanné",
+    "Photo",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Carte publique",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 2,
+   "problemes_top3": "1- Mauvaise Connexion\n2- Outils inadaptés à certains milieux\n3- Méfiance sur la sensibilité des données",
+   "outil_ideal": "Un outil qui répond aux standards internationaux de fiabilité pouvant proteger les données.",
+   "besoins_critiques": "Oui",
+   "contraintes_nationales": "Dès fois",
+   "prochain_scrutin": "Législatives ou locales Février 2027",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Autre",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Wolof",
+    "Français",
+    "Sérère"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "date": "2026-08-24",
+   "org": "Organisation · Sénégal n°6",
+   "type_org": [
+    "Mouvement jeunes"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "100–150",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Cloud tiers OK",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "SMS",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "données dispersées,\npas de cartographie\nmauvaise connectivité",
+   "outil_ideal": "c'est un outil qui permettra d'avoir les résultats à temps",
+   "besoins_critiques": "connexion internet haut débit\ntéléphone dernière génération\nmobilité",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "élection municipal",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "principal"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "principal"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 2,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "date": "2026-08-24",
+   "org": "Organisation · Botswana n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Botswana",
+   "pays_deduit": true,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "51–100",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "En continu",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 6 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Cluster géographique",
+    "Incident critique",
+    "Modération en attente",
+    "Seuil dépassé",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 2,
+   "problemes_top3": "no built in security on mobile and communication devises, poor connectivity and challenging road terrains",
+   "outil_ideal": "Have a digital questionnaire. It should function as a complete election observation, incident reporting, conflict-resolution tracking and evidence-management system covering the period before, during and after elections.",
+   "besoins_critiques": "Mobile data-collection technology with Offline functionality,Centralised data and Real-time monitoring dashboard,Analytics and reporting",
+   "contraintes_nationales": "Connectivity and remote coverage, capacity to develop platform and limited resources, data protection and  alignment with legal framework",
+   "prochain_scrutin": "constitutional court referendum ( 1st quarter of 2027)",
+   "besoins_cybersecurite": "protection of people/observers, protecting the evidence, protection of credibility of systems, website cyber incidents",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Setswana",
+    "Anglais"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "date": "2026-08-24",
+   "org": "Organisation · Mali n°5",
+   "type_org": [
+    "Média citoyen"
+   ],
+   "role": null,
+   "pays": "Mali",
+   "pays_deduit": false,
+   "experience_annees": "Première fois",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Très faible (SMS)",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [],
+   "appareils": [
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Email",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "Mauvaise connectivité",
+   "outil_ideal": "Une application vocal en langues nationales",
+   "besoins_critiques": "Telephones, appareils photos et camaeras",
+   "contraintes_nationales": "Dans notre pays, pas encore  d'annonces pour des elections",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Formation continue",
+   "remarques": "Le contexte du pays",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Bambara",
+    "Singhoi",
+    "Peule"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 1,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "date": "2026-08-25",
+   "org": "Organisation · Sénégal n°7",
+   "type_org": [
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "11–50",
+   "geo_type": "Automatique",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Très faible (SMS)",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 2,
+   "problemes_top3": "Connection",
+   "outil_ideal": "Téléphone portable haute gamme ou tablette",
+   "besoins_critiques": "Connection et ordinateur portable",
+   "contraintes_nationales": "Connection internet Et sécurité",
+   "prochain_scrutin": "Local et législative prochaine",
+   "besoins_cybersecurite": "Oui",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Wolof",
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "date": "2026-08-25",
+   "org": "Organisation · Togo n°1",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Togo",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Secondaire",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "< 1 an",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte publique"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 5,
+   "problemes_top3": "Ligne saturé lors des remontées d'information\nNous utilisons aussi des fichiers qui sont un peu complexe \nDes lieux d'observations sont des fois éloignés",
+   "outil_ideal": "Smartphones \nConnexion \nHebergement \nFormulaire cobocollect pour la collecte de données sur le terrain",
+   "besoins_critiques": "Un appareil \nInternet",
+   "contraintes_nationales": "Intimidation dans certains bireaux de vote",
+   "prochain_scrutin": "Législatives",
+   "besoins_cybersecurite": "Oui, nous avions besoin de secrurité surtout en zone de dangers",
+   "remarques": "Non pas du tout",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "principal"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "jamais"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "principal"
+    },
+    {
+     "outil": "Autre",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Wolof"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 1,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "date": "2026-08-27",
+   "org": "Organisation · Sénégal n°8",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Sénégal",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Commune",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / heure",
+   "alternative_video": "Formulaire structuré",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Bonne (4G/fibre)",
+   "cout_serveur_max": "< 30 €/mois",
+   "priorite_controle": "Auto-hébergement obligatoire",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Les deux",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Piratage"
+   ],
+   "appareils": [
+    "iPhone"
+   ],
+   "types_alertes": [],
+   "evenements_alertes": [],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel"
+   ],
+   "canaux_signalement": [
+    "Appel téléphonique",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "",
+   "outil_ideal": "tablette Ipac",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "élection Législative",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Aucun",
+     "usage": "jamais"
+    },
+    {
+     "outil": "Autre",
+     "usage": "jamais"
+    }
+   ],
+   "langues": [
+    "Wolof"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 2,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "date": "2026-08-30",
+   "org": "Organisation · Côte d'Ivoire n°3",
+   "type_org": [
+    "OSC nationale"
+   ],
+   "role": null,
+   "pays": "Côte d'Ivoire",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "11–50",
+   "geo_type": "Pas nécessaire",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Ne sait pas",
+   "frequence_signalement": "Une fois / tour",
+   "alternative_video": "Sans objet",
+   "horodatage": "Pas nécessaire",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation"
+   ],
+   "appareils": [
+    "Android milieu/haut"
+   ],
+   "types_alertes": [
+    "Email",
+    "SMS sortant",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Photo",
+    "Texte",
+    "Témoignage structuré"
+   ],
+   "visualisations_carto": [
+    "Carte publique"
+   ],
+   "canaux_signalement": [
+    "Email",
+    "Formulaire web",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 5,
+   "problemes_top3": "Données dispersées \nPas de cartographie \nPas sécurisées",
+   "outil_ideal": "Tablette pour enregistrer les données rapidement",
+   "besoins_critiques": "Formation au numérique en permanence",
+   "contraintes_nationales": "Couverture peu répandue d'internet",
+   "prochain_scrutin": "Sénégal communales janvier 2027",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    }
+   ],
+   "langues": [
+    "Français"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": null,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "date": "2026-09-01",
+   "org": "Organisation · Mali n°6",
+   "type_org": [
+    "Média citoyen",
+    "Civic tech"
+   ],
+   "role": null,
+   "pays": "Mali",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "1–10",
+   "geo_type": "Automatique",
+   "niveau_geo": "Commune",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Une fois / tour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Smartphone",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Sans contrainte",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Via VPS / cloud",
+   "echeance_outil": "Pas urgent",
+   "dispo_tech_camp": "En ligne",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Intimidation / arrestation",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "Téléphones basiques"
+   ],
+   "types_alertes": [
+    "Push mobile",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Seuil dépassé",
+    "Signalement avec preuve"
+   ],
+   "types_preuves": [
+    "GPS seul",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte interne",
+    "Carte publique",
+    "Heatmap densité",
+    "Incidents en temps réel",
+    "Par circo / bureau",
+    "Tableau de bord stats"
+   ],
+   "canaux_signalement": [
+    "Formulaire web",
+    "Telegram",
+    "WhatsApp"
+   ],
+   "importance_legerete": 3,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "1. Blocage répété \n2. Fonctionnalité limité \n3. Manque de formation",
+   "outil_ideal": "Un outils simple et sécurisé a utiliser disponible sur Android",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Accès sécurisé",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "principal"
+    },
+    {
+     "outil": "Ushahidi",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "KoBoToolbox",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "principal"
+    },
+    {
+     "outil": "App maison",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [
+    "Bambara",
+    "Pulaar",
+    "Tamasheq"
+   ],
+   "prio": [
+    {
+     "f": 1,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 5,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 11,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "date": "2026-09-03",
+   "org": "Organisation · RDC n°3",
+   "type_org": [
+    "Média citoyen"
+   ],
+   "role": null,
+   "pays": "RDC",
+   "pays_deduit": false,
+   "experience_annees": "5 ans et +",
+   "nb_observateurs": "200+",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "National",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Photo + texte",
+   "horodatage": "Obligatoire, non modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Équipe interne",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Piratage"
+   ],
+   "appareils": [
+    "Android bas de gamme"
+   ],
+   "types_alertes": [
+    "Email",
+    "WhatsApp / Telegram"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Photo",
+    "Texte",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Carte interne"
+   ],
+   "canaux_signalement": [
+    "Email",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 4,
+   "niveau_maturite_num": 4,
+   "problemes_top3": "Mauvaise connectivité Internet, qui complique l’accès rapide aux informations et aux outils en ligne, surtout sur le terrain.\nDonnées dispersées et difficiles à vérifier, avec des informations provenant de plusieurs sources et nécessitant beaucoup de temps pour être recoupées.\nOutils trop complexes ou peu adaptés au terrain, notamment pour la collecte, l’organisation et la sécurisation des informations journalistiques.",
+   "outil_ideal": "Pour un journaliste travaillant sur le terrain, l’outil idéal serait une plateforme simple, sécurisée et accessible même avec une faible connexion Internet, permettant de collecter, stocker et vérifier les informations. Elle devrait intégrer le chiffrement des communications et des fichiers, la protection des sources, la sauvegarde sécurisée des données, ainsi que des fonctions de vérification des informations et de cartographie. L’outil devrait également être facile à utiliser sur téléphone et ordinateur, y compris dans les zones à risque.",
+   "besoins_critiques": "1. Une connexion Internet fiable, y compris dans les zones à faible couverture.\n\n\n2. Des outils de cybersécurité et de protection des données, notamment pour sécuriser les communications, les sources et les fichiers sensibles.\n\n\n3. Des outils simples de vérification et de cartographie, pour vérifier rapidement les informations et mieux documenter les événements sur le terrain.",
+   "contraintes_nationales": "Connectivité Internet instable et coûteuse, surtout dans les zones rurales et affectées par les conflits.\n\nContexte sécuritaire à risque, avec des risques de surveillance, de confiscation du matériel et de compromission des données.\n\nAccès limité aux équipements et aux outils technologiques adaptés, en raison de leur coût et de la disponibilité réduite des solutions spécialisées.",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "Chiffrement et sécurisation des communications, notamment pour protéger les échanges avec mes sources et collaborateurs.\nProtection contre la surveillance et le piratage, notamment la sécurisation du téléphone, des comptes et des données sensibles.\nAccès et outils sécurisés pour travailler en zone à risque, avec des solutions permettant de protéger les informations collectées, les sources et les fichiers en cas de confiscation ou de perte du matériel.",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 2,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 4,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 5,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 6,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 7,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 9,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 10,
+     "note": 3,
+     "nn": true
+    },
+    {
+     "f": 11,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 12,
+     "note": 2,
+     "nn": true
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": true
+    },
+    {
+     "f": 15,
+     "note": 5,
+     "nn": true
+    },
+    {
+     "f": 16,
+     "note": 5,
+     "nn": true
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "date": "2026-09-11",
+   "org": "Organisation · Tchad n°6",
+   "type_org": [
+    "Org jeunesse"
+   ],
+   "role": null,
+   "pays": "Tchad",
+   "pays_deduit": false,
+   "experience_annees": "1–2 ans",
+   "nb_observateurs": "1–10",
+   "geo_type": "Saisie manuelle",
+   "niveau_geo": "Bureau de vote",
+   "mode_offline": "Critique",
+   "frequence_signalement": "Quelques fois / jour",
+   "alternative_video": "Audio + photo",
+   "horodatage": "Modifiable",
+   "canal_coordinateurs": "Les deux",
+   "qualite_connexion": "Variable selon zones",
+   "cout_serveur_max": "Ne sait pas",
+   "priorite_controle": "Contrôle préféré",
+   "capacite_hebergement": "Non",
+   "echeance_outil": "< 3 mois",
+   "dispo_tech_camp": "Présentiel Dakar",
+   "menaces": [
+    "Coupures internet",
+    "Désinformation",
+    "Piratage",
+    "Surveillance"
+   ],
+   "appareils": [
+    "Android bas de gamme",
+    "Android milieu/haut",
+    "iPhone"
+   ],
+   "types_alertes": [
+    "Email",
+    "Push mobile"
+   ],
+   "evenements_alertes": [
+    "Incident critique",
+    "Signalement avec preuve",
+    "Tentative d'intrusion"
+   ],
+   "types_preuves": [
+    "Audio",
+    "Document scanné",
+    "Photo",
+    "Texte",
+    "Témoignage structuré",
+    "Vidéo"
+   ],
+   "visualisations_carto": [
+    "Incidents en temps réel",
+    "Par circo / bureau"
+   ],
+   "canaux_signalement": [
+    "App Android",
+    "Appel téléphonique",
+    "Email",
+    "Formulaire web",
+    "SMS",
+    "WhatsApp"
+   ],
+   "importance_legerete": 5,
+   "niveau_maturite_num": 3,
+   "problemes_top3": "",
+   "outil_ideal": "",
+   "besoins_critiques": "",
+   "contraintes_nationales": "",
+   "prochain_scrutin": "",
+   "besoins_cybersecurite": "",
+   "remarques": "",
+   "outils": [
+    {
+     "outil": "WhatsApp",
+     "usage": "principal"
+    },
+    {
+     "outil": "SMS",
+     "usage": "principal"
+    },
+    {
+     "outil": "Telegram",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Google Sheets",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "App maison",
+     "usage": "occasionnel"
+    },
+    {
+     "outil": "Autre",
+     "usage": "occasionnel"
+    }
+   ],
+   "langues": [],
+   "prio": [
+    {
+     "f": 1,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 2,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 3,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 4,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 5,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 6,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 7,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 8,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 9,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 10,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 11,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 12,
+     "note": 3,
+     "nn": false
+    },
+    {
+     "f": 13,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 14,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 15,
+     "note": 4,
+     "nn": false
+    },
+    {
+     "f": 16,
+     "note": 4,
+     "nn": false
+    }
+   ]
+  }
+ ]
+}

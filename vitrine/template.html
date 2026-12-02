@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jokkondiral, la salle de situation</title>
+<meta name="description" content="Jokkondiral : une salle de situation électorale open source, conçue avec 45 organisations de la société civile africaine de 18 pays.">
+<link rel="icon" href="img/logo-icon.svg">
+<style>
+/* VOICE  occasion : vitrine d'un projet citoyen, grave et confiant, qui invite à rejoindre
+   IDEA   la fiche d'observation électorale + le réseau du logo : un centre, six nœuds reliés
+   PICTURE photos de terrain plein cadre (urne scellée, doigt encré, isoloir) sous voile Vert Nuit ; le logo-réseau porte les six familles d'outils
+   COLOUR Vert Nuit dominant en grands aplats, Vert Pâle en respiration, Vert Vif pour l'accent et les chiffres, Noir Savane en pied
+   TYPE   Helvetica (charte) : gras serré pour titres et chiffres, normal pour le texte
+   LAYOUT écran 1 = photo pleine page, titre en bas à gauche, trois chiffres en bandeau ; puis bandes pleine largeur alternées ; téléphone : tout empilé */
+:root{color-scheme:light dark;--nuit:#1B5E40;--moyen:#2E7D52;--vif:#3DAA77;--savane:#0D2218;--bg:light-dark(#ffffff,#0b1c14);--ink:light-dark(#0D2218,#e8f5ee);--sub:light-dark(#3c5247,#a9c4b5);--pale:light-dark(#E8F5EE,#10291d);--line:light-dark(#cfe3d7,#24402f);--card:light-dark(#ffffff,#132f22);--acc:light-dark(#1B5E40,#5cc893)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:700}
+h3{font-size:21px;line-height:1.2;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--sub);max-width:62ch;margin-top:18px}
+.mark{display:flex;gap:14px;align-items:baseline}
+.mark::before{content:"";flex:none;width:6px;align-self:stretch;background:var(--vif);border-radius:3px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent}
+.btn.plein{background:var(--vif);color:#06150d}
+.btn.trait{border-color:currentColor}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--vif);outline-offset:3px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--savane) 92%,transparent);backdrop-filter:blur(8px);color:#e8f5ee}
+nav .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav .logo{background:#E8F5EE;border-radius:10px;padding:6px 12px;flex:none}
+nav .logo img{height:30px;width:auto}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px}
+nav ul a{text-decoration:none;opacity:.85}
+nav ul a:hover{opacity:1;text-decoration:underline}
+.hero{position:relative;min-height:min(100svh,940px);display:grid;align-content:end;color:#fff;background:#0D2218}
+.hero>img,.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img{object-position:50% 40%}
+.hero::after,.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,34,24,.55) 0%,rgba(13,34,24,0) 65%),linear-gradient(180deg,rgba(13,34,24,.25) 0%,rgba(13,34,24,.55) 45%,rgba(13,34,24,.94) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:clamp(120px,22vh,240px) max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,6.2vw,84px);max-width:17ch}
+.hero .lead{color:#dcefe4}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:rgba(255,255,255,.18);margin-top:clamp(40px,7vh,80px);border-top:1px solid rgba(255,255,255,.18)}
+.chiffres div{background:rgba(13,34,24,.72);padding:22px 20px 26px}
+.chiffres b{display:block;font-size:clamp(36px,4.5vw,56px);line-height:1;color:var(--vif);letter-spacing:-.03em}
+.chiffres span{font-size:15px;color:#cfe3d7}
+.photo{position:relative;color:#fff;background:#0D2218}
+.photo>*:not(img){position:relative;z-index:1}
+#contexte>img{object-position:50% 50%}
+#contexte::after{background:linear-gradient(90deg,rgba(13,34,24,.95) 0%,rgba(13,34,24,.78) 45%,rgba(13,34,24,.25) 100%)}
+.ctx{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.ctx .lead{color:#dcefe4}
+.menaces{display:grid;gap:14px}
+.menace{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:18px 20px;background:rgba(13,34,24,.7);border-left:4px solid var(--vif);border-radius:4px}
+.menace b{font-size:clamp(34px,4vw,48px);line-height:1;color:var(--vif);font-variant-numeric:tabular-nums}
+.menace span{font-size:16px;color:#e8f5ee}
+.source{font-size:14px;color:var(--sub);margin-top:22px}
+.photo .source{color:#b9d4c4}
+.photo .lead{color:#dcefe4}
+.ecoute{background:var(--pale)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:clamp(16px,3vw,40px);margin-top:44px}
+.stats b{display:block;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--acc);letter-spacing:-.03em}
+.stats span{display:block;margin-top:8px;font-size:15px;color:var(--sub);max-width:18ch}
+.pays{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px;padding:0;list-style:none}
+.pays li{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.voix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:48px}
+.voix figure{margin:0;padding:26px;background:var(--card);border-radius:6px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.voix blockquote{margin:0;font-size:19px;line-height:1.45}
+.voix blockquote::before{content:"« "}
+.voix blockquote::after{content:" »"}
+.voix figcaption{font-size:14px;color:var(--sub)}
+.liens{display:grid;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+.lien{display:grid;grid-template-columns:minmax(0,1.15fr) 40px minmax(0,1fr);gap:20px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.lien .b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.lien .b b{font-size:clamp(40px,5vw,60px);line-height:1;color:var(--acc);letter-spacing:-.03em;font-variant-numeric:tabular-nums;min-width:2.6ch}
+.lien .fl{width:40px;height:2px;background:var(--vif);position:relative}
+.lien .fl::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--vif);border-right:0}
+.lien .o h3{font-size:19px}
+.lien .o p{font-size:15px;color:var(--sub);margin-top:4px}
+.code{display:inline-block;font-weight:700;color:var(--acc);margin-right:6px}
+.etat{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.etat.livre{background:var(--vif);color:#06150d}
+.etat.cours{background:light-dark(#fff1cc,#4a3b0c);color:light-dark(#5a4300,#ffe08a)}
+.etat.prendre{border:1px solid var(--line);color:var(--sub)}
+.eco{background:var(--nuit);color:#e8f5ee}
+.eco .lead,.eco .source{color:#cfe3d7}
+.eco-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(28px,5vw,64px);align-items:start;margin-top:48px}
+.reseau{background:#E8F5EE;border-radius:50%;padding:12%;aspect-ratio:1;display:grid;place-items:center;position:sticky;top:90px}
+.reseau img{width:100%;height:auto}
+.familles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fam{background:rgba(13,34,24,.38);border:1px solid rgba(232,245,238,.16);border-radius:6px;padding:20px}
+.fam p{font-size:15px;color:#cfe3d7;margin:6px 0 14px}
+.outils{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.outils li{font-size:13px;padding:4px 9px;border-radius:4px;border:1px solid rgba(232,245,238,.28);color:#e8f5ee}
+.outils li.livre{background:var(--vif);border-color:var(--vif);color:#06150d;font-weight:700}
+.outils li.cours{background:#ffe08a;border-color:#ffe08a;color:#3a2c00;font-weight:700}
+.legende{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:14px;color:#cfe3d7}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ecrans{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:20px;margin-top:56px;align-items:end}
+.ecrans figure{margin:0}
+.ecrans img{border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);width:100%}
+.ecrans figcaption{font-size:14px;color:#cfe3d7;margin-top:10px}
+.route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:6px solid var(--line);position:relative}
+.route::before{content:"";position:absolute;top:-6px;left:0;width:22%;height:6px;background:var(--vif)}
+.etape{padding:28px 24px 0 0}
+.etape .q{font-size:14px;font-weight:700;color:var(--acc)}
+.etape h3{margin-top:6px}
+.etape ul{margin:14px 0 0;padding-left:18px;color:var(--sub);font-size:16px}
+.etape li{margin:4px 0}
+.ici{display:inline-block;margin-top:12px;background:var(--vif);color:#06150d;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px}
+#contribuer>img{object-position:50% 30%}
+#contribuer::after{background:linear-gradient(180deg,rgba(13,34,24,.88),rgba(13,34,24,.95))}
+.profils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:44px}
+.profil{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:6px;background:rgba(232,245,238,.08);border:1px solid rgba(232,245,238,.2);text-decoration:none;min-height:190px}
+.profil:hover{background:rgba(61,170,119,.2);border-color:var(--vif)}
+.profil p{font-size:15px;color:#cfe3d7;flex:1}
+.profil span{font-weight:700;color:var(--vif);font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+footer{background:var(--savane);color:#cfe3d7;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding:48px max(5vw,16px)}
+footer .logo{background:#E8F5EE;border-radius:10px;padding:10px 16px;display:inline-block}
+footer .logo img{height:40px;width:auto}
+footer p{margin-top:14px}
+footer .tags{color:var(--vif);font-weight:700}
+footer small{display:block;font-size:13px;line-height:1.5;color:#9fbcae}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+.defis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:44px}
+.defi{margin:0;background:rgba(13,34,24,.78);border:1px solid rgba(232,245,238,.16);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.defi .ic{font-size:30px;color:var(--vif)}
+.defi blockquote{margin:0;font-size:16px;line-height:1.5;color:#e8f5ee}
+.defi blockquote::before{content:"« "}
+.defi blockquote::after{content:" »"}
+.defi figcaption{font-size:14px;color:#b9d4c4;margin-top:auto}
+.menaces.ligne{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:16px}
+.menace .ic{font-size:26px;color:var(--vif);display:none}
+.engage{min-height:min(92svh,860px);display:grid;align-content:end}
+#engagement>img{object-position:50% 60%}
+#engagement::after{background:linear-gradient(90deg,rgba(13,34,24,.7) 0%,rgba(13,34,24,.15) 75%),linear-gradient(180deg,rgba(13,34,24,.05) 0%,rgba(13,34,24,.55) 45%,rgba(13,34,24,.95) 100%)}
+.engage h2{font-size:clamp(40px,6vw,76px);max-width:14ch}
+.engage .wrap{width:100%}
+.engage .lead{color:#e8f5ee;max-width:60ch}
+.engage .chiffres div{background:rgba(13,34,24,.6)}
+.legendeph{font-size:13px;color:#b9d4c4;margin-top:14px}
+.fam h3{display:flex;align-items:center;gap:10px}
+.fam h3 .ic{font-size:26px;color:var(--vif);padding:6px;box-sizing:content-box;background:rgba(61,170,119,.16);border-radius:8px}
+.outils{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px}
+.outils li{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.25;padding:8px 10px}
+.outils li .ic{font-size:18px}
+.outils li b{font-weight:700;margin-right:2px}
+.lien .o h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lien .o h3 .ic{font-size:24px;color:var(--acc)}
+.profil .ic{font-size:30px;color:var(--vif)}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:48px;padding:clamp(24px,4vw,44px);background:var(--nuit);color:#e8f5ee;border:2px solid var(--vif);border-radius:10px}
+.ex-t{font-size:clamp(28px,3vw,38px)}
+.ex-acc{margin-top:12px;color:#cfe3d7}
+.ex-acc b{color:#fff}
+.ex-l{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:12px}
+.ex-l li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#e8f5ee}
+.ex-l .ic{font-size:22px;color:var(--vif);margin-top:1px}
+.btn .ic{margin-left:10px;font-size:20px}
+.ex-img img{border-radius:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .3s}
+.ex-img:hover img{transform:translateY(-4px)}
+@media(max-width:860px){.explorer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.ctx,.eco-grid{grid-template-columns:minmax(0,1fr)}.reseau{position:static;max-width:260px}.ecrans{grid-template-columns:minmax(0,1fr) minmax(0,.55fr)}footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{margin-left:0;font-size:14px;gap:4px 14px}.familles{grid-template-columns:minmax(0,1fr)}.lien{grid-template-columns:minmax(0,1fr);gap:10px;padding:22px 0}.lien .fl{display:none}.route{grid-template-columns:minmax(0,1fr);border-top:0;border-left:6px solid var(--line)}.route::before{top:0;left:-6px;width:6px;height:30%}.etape{padding:0 0 26px 22px}.ecrans{grid-template-columns:minmax(0,1fr)}.ecrans figure:last-child{max-width:240px}}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .lead,.hero .actions{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}.hero .lead{animation-delay:.12s}.hero .actions{animation-delay:.24s}}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!--ICONS-->
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="logo" href="#haut" aria-label="Jokkondiral, retour en haut"><img src="img/logo.svg" alt="Jokkondiral"></a>
+    <ul>
+      <li><a href="#contexte">Le défi</a></li>
+      <li><a href="#engagement">L'engagement</a></li>
+      <li><a href="#consultation">Les réponses</a></li>
+      <li><a href="#besoins">Des besoins aux outils</a></li>
+      <li><a href="#outils">Les 34 outils</a></li>
+      <li><a href="#route">Feuille de route</a></li>
+      <li><a href="#contribuer">Contribuer</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="haut">
+  <img src="img/urne.jpg" alt="Urne transparente scellée par des attaches jaunes, étiquetée pour un bureau de vote" fetchpriority="high">
+  <div class="wrap">
+    <h1>Chaque incident compte. Chaque observateur aussi.</h1>
+    <p class="lead">Jokkondiral est une salle de situation électorale ouverte, conçue avec et pour la société civile africaine. Signaler un incident même sans réseau, le vérifier, publier des faits sûrs, et protéger celles et ceux qui observent : à terme depuis n'importe quel téléphone.</p>
+    <div class="actions">
+      <a class="btn plein" href="#contexte">Découvrir le projet</a>
+      <a class="btn trait" href="#contribuer">Contribuer</a>
+    </div>
+    <div class="chiffres">
+      <div><b>{{n}}</b><span>organisations consultées</span></div>
+      <div><b>{{pays}}</b><span>pays représentés</span></div>
+      <div><b>34</b><span>outils open source, en 6 familles</span></div>
+      <div><b>4</b><span>outils déjà testés en ligne</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band photo" id="contexte">
+  <img src="img/doigt.jpg" alt="Index marqué à l'encre électorale indélébile" loading="lazy">
+  <div class="wrap">
+    <h2 class="mark">Observer une élection, souvent sous pression</h2>
+    <p class="lead">Insécurité, calendriers électoraux incertains, pressions sur les observateurs, réseau coupé le jour du vote : les organisations de la société civile africaine observent dans des conditions que peu d'outils prennent en compte. Elles nous l'ont décrit avec leurs mots.</p>
+    <div class="defis">
+      <figure class="defi"><svg class="ic"><use href="#i-swords"/></svg><h3>Conflits et insécurité</h3><blockquote>Connectivité Internet instable et coûteuse, surtout dans les zones rurales et affectées par les conflits.</blockquote><figcaption>Organisation de RDC</figcaption></figure>
+      <figure class="defi"><svg class="ic"><use href="#i-calendar-x"/></svg><h3>Des scrutins sans date</h3><blockquote>Dans notre pays, pas encore d'annonces pour des élections.</blockquote><figcaption>Organisation malienne. Au Tchad : « date non fixée encore » pour les sénatoriales.</figcaption></figure>
+      <figure class="defi"><svg class="ic"><use href="#i-shield-alert"/></svg><h3>Des observateurs menacés</h3><blockquote>Il arrive souvent que nos agents observateurs soient victimes d'intimidations et de menaces allant jusqu'à se faire déposséder des procès-verbaux…</blockquote><figcaption>Organisation congolaise (Brazzaville)</figcaption></figure>
+      <figure class="defi"><svg class="ic"><use href="#i-eye-off"/></svg><h3>Un espace civique qui se rétrécit</h3><blockquote>Insecurity and monitoring by the government security agents.</blockquote><figcaption>Organisation sud-soudanaise. Au Congo : « rétrécissement de l'espace civique ».</figcaption></figure>
+    </div>
+    <div class="menaces ligne">
+      <div class="menace"><b>{{coupures}}&nbsp;%</b><span>craignent les coupures d'internet pendant le scrutin</span></div>
+      <div class="menace"><b>{{intimidation}}&nbsp;%</b><span>redoutent l'intimidation ou l'arrestation de leurs observateurs</span></div>
+      <div class="menace"><b>{{desinfo}}&nbsp;%</b><span>font face à la désinformation</span></div>
+    </div>
+    <p class="source">Citations extraites de la consultation, sans nom ni organisation ; pourcentages sur les {{n}} organisations consultées.</p>
+  </div>
+</section>
+
+<section class="band photo engage" id="engagement">
+  <img src="img/mobilisation.jpg" alt="Foule rassemblée de nuit, des milliers de téléphones allumés levés vers le ciel" loading="lazy">
+  <div class="wrap">
+    <h2>Et pourtant, elles s'engagent.</h2>
+    <p class="lead">Militantes et militants, journalistes citoyens, juristes, observateurs bénévoles : partout, la société civile forme les électeurs, documente les irrégularités, défend les droits et rend compte au public. Elle améliore le quotidien démocratique, bureau de vote après bureau de vote. Jokkondiral est construit pour elle, et avec elle.</p>
+    <div class="chiffres">
+      <div><b>{{experimentees}}</b><span>organisations consultées observent depuis 5 ans et plus</span></div>
+      <div><b>{{premiereFois}}</b><span>se lancent pour la première fois</span></div>
+      <div><b>{{grandsReseaux}}</b><span>déploient plus de 200 observateurs</span></div>
+    </div>
+    <p class="legendeph">Photo : sit-in de Khartoum, 7 avril 2019, des milliers de téléphones levés. Ola A. Alsheikh, CC BY-SA 4.0.</p>
+  </div>
+</section>
+
+<section class="band ecoute" id="consultation">
+  <div class="wrap">
+    <h2 class="mark">Avant d'écrire une ligne de code, nous avons écouté</h2>
+    <p class="lead">En 2026, {{n}} organisations de la société civile de {{pays}} pays ont décrit leurs conditions d'observation : réseau, téléphones, langues, menaces, besoins de preuves. Chaque outil de Jokkondiral part de ces réponses.</p>
+    <div class="stats">
+      <div><b>{{n}}</b><span>organisations de la société civile</span></div>
+      <div><b>{{pays}}</b><span>pays, du Sénégal au Soudan du Sud</span></div>
+      <div><b>{{langues}}</b><span>langues de travail citées</span></div>
+      <div><b>{{premiereFois}}</b><span>organisations qui observeront pour la première fois</span></div>
+    </div>
+    <ul class="pays" id="pays" aria-label="Pays représentés"></ul>
+    <div class="voix">
+      <figure><blockquote>Plateforme web sécurisée plus un signalement par SMS/WhatsApp, avec carte interactive publique et espace de modération privé. Simple, fiable, adaptée aux faibles connexions, et protégeant les lanceurs d'alerte.</blockquote><figcaption>Organisation malienne, l'outil idéal</figcaption></figure>
+      <figure><blockquote>Les données sont dispersées sur plusieurs plateformes. L'absence d'un système intégré de vérification et validation. La connectivité internet est parfois faible et instable.</blockquote><figcaption>Organisation tchadienne, ses trois principaux problèmes</figcaption></figure>
+      <figure><blockquote>Utilisons principalement des fiches d'observation. Non utilisation de WhatsApp en raison de l'interruption d'Internet.</blockquote><figcaption>Organisation congolaise (Brazzaville), sa pratique actuelle</figcaption></figure>
+    </div>
+    <p class="source">Citations reprises telles quelles, sans nom ni organisation.</p>
+    <div class="explorer">
+      <div>
+        <h3 class="ex-t">Explorer les {{n}} réponses</h3>
+        <p class="ex-acc"><b>{{horsLigneNb}} organisations sur {{n}}</b> ont besoin d'un outil qui marche sans internet. L'infographie complète montre comment elles travaillent et ce qu'elles attendent.</p>
+        <ul class="ex-l">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span><b>Qui a répondu</b> : types d'organisations, expérience, pays</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-signal"/></svg><span><b>Le terrain</b> : réseau, téléphones, langues, menaces</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg><span><b>Les attentes</b> : fonctionnalités prioritaires, calendrier, budget</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg><span><b>Les voix</b> : citations et toutes les réponses, filtrables par pays</span></li>
+        </ul>
+        <a class="btn plein" href="{{lienConsultation}}">Voir l'infographie<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <a class="ex-img" href="{{lienConsultation}}" aria-label="Ouvrir l'infographie de la consultation"><img src="img/apercu-consultation.jpg" alt="Aperçu de l'infographie : 30 sur 45 organisations ont besoin d'un outil qui marche sans internet" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="besoins">
+  <div class="wrap">
+    <h2 class="mark">Chaque réponse est devenue un outil</h2>
+    <p class="lead">Pour chaque besoin exprimé par les organisations, l'outil qui y répond et son état aujourd'hui.</p>
+    <div class="liens" id="liens"></div>
+    <p class="source">Pourcentages calculés sur les {{n}} réponses retenues (réponses de test exclues).</p>
+  </div>
+</section>
+
+<section class="band eco" id="outils">
+  <div class="wrap">
+    <h2 class="mark">Une boîte à outils, pas une application de plus</h2>
+    <p class="lead">34 outils open source en six familles, du téléphone de l'observateur jusqu'aux archives. Chaque organisation installe ceux dont elle a besoin, sur ses propres serveurs, et garde la main sur ses données : {{controle}}&nbsp;% des organisations consultées le demandent.</p>
+    <div class="eco-grid">
+      <div class="reseau"><img src="img/logo-icon.svg" alt="Icône Jokkondiral : un centre relié à six nœuds, comme les six familles d'outils autour des données"></div>
+      <div>
+        <div class="familles" id="familles"></div>
+        <div class="legende"><span><i style="background:#3DAA77"></i>Testé en ligne</span><span><i style="background:#ffe08a"></i>En cours</span><span><i style="border:1px solid rgba(232,245,238,.5)"></i>À construire</span></div>
+      </div>
+    </div>
+    <div class="ecrans">
+      <figure><img src="img/dashboard.jpg" alt="Écran de la coordination : liste des signalements avec gravité, lieu, observateur pseudonyme et statut de vérification" loading="lazy"><figcaption>Coordination : chaque signalement est vérifié ou rejeté avec un motif (M1).</figcaption></figure>
+      <figure><img src="img/collecte.jpg" alt="Écran du téléphone de l'observateur : bouton Nouveau signalement, fonctionne hors ligne" loading="lazy"><figcaption>Observateur : signaler hors ligne, sous pseudonyme (C1, R5).</figcaption></figure>
+    </div>
+    <p class="source">Captures du prototype avec des données fictives.</p>
+  </div>
+</section>
+
+<section class="band" id="route">
+  <div class="wrap">
+    <h2 class="mark">Un prototype testé, un scrutin pilote en ligne de mire</h2>
+    <p class="lead">Le projet avance par étapes courtes, publiques et vérifiables. La première étape se termine quand une organisation aura utilisé Jokkondiral pendant un vrai scrutin pilote.</p>
+    <div class="route">
+      <div class="etape"><div class="q">Novembre 2026 à février 2027</div><h3>MVP : le socle du jour J</h3><ul><li>Signalement web hors ligne, WhatsApp et SMS, avec photos</li><li>Enrôlement protégé des observateurs</li><li>Vérification, gravité, preuves horodatées et scellées</li><li>Carte publique des seuls faits vérifiés, en français et en anglais</li></ul><span class="ici">Nous sommes ici</span></div>
+      <div class="etape"><div class="q">Après le scrutin pilote</div><h3>V1 : passer à l'échelle</h3><ul><li>Alertes en temps réel pour l'équipe</li><li>Application Android, import KoBo/ODK</li><li>Statistiques, export, multi-organisations</li><li>Mode hébergé pour les petites équipes</li></ul></div>
+      <div class="etape"><div class="q">Ensuite</div><h3>V2 : toucher tout le monde</h3><ul><li>USSD pour les téléphones basiques</li><li>Signalement vocal en langues nationales</li><li>Veille désinformation, rapports et données ouvertes</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band photo" id="contribuer">
+  <img src="img/isoloir.jpg" alt="Électeur de dos dans un isoloir, salle de vote" loading="lazy">
+  <div class="wrap">
+    <h2 class="mark">Rejoignez la salle de situation</h2>
+    <p class="lead">Jokkondiral se construit en commun : chaque outil a sa fiche, ses premières tâches et une issue ouverte. Pas besoin d'être développeur pour compter.</p>
+    <div class="profils" id="profils"></div>
+    <div class="cta">
+      <a class="btn plein" href="https://github.com/AfricTivistes/jokkoondiral">Voir le dépôt GitHub</a>
+      <a class="btn trait" href="https://github.com/AfricTivistes/jokkoondiral/blob/main/docs/CONTRIBUTING.md">Guide de contribution</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="logo"><img src="img/logo.svg" alt="Jokkondiral"></span>
+      <p>Un projet AfricTivistes, avec AHEAD Africa Consortium et Digitalise Youth. Code ouvert, données sous le contrôle des organisations qui les collectent.</p>
+      <p class="tags">#Tech4Good · #JokkoNdiral</p>
+    </div>
+    <div>
+      <small>Photos : urne scellée et isoloir, AMISOM Public Information (domaine public, CC0), via Wikimedia Commons ; doigt encré, Fotokannan (CC BY-SA 4.0) ; sit-in de Khartoum, Ola A. Alsheikh (CC BY-SA 4.0) ; via Wikimedia Commons. Icônes : Lucide (licence ISC). Photos d'illustration, sans lien avec les organisations consultées.</small>
+      <small style="margin-top:10px">Chiffres : consultation Jokkondiral 2026, {{n}} réponses retenues sur {{pays}} pays. État des outils au 2 décembre 2026.</small>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const S = /*STATS*/{};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const ETAT = {livre:'Testé en ligne', cours:'En cours', prendre:'À construire'};
+
+document.getElementById('pays').innerHTML = S.listePays.map(p => `<li>${esc(p)}</li>`).join('');
+
+const liens = [
+  [S.connexion, 'ont une connexion variable, faible ou limitée aux SMS', 'C1', 'Formulaire web hors ligne', 'Le signalement se remplit sans réseau et part seul au retour de la connexion.', 'livre', 'wifi-off'],
+  [S.intimidation, 'redoutent l’intimidation ou l’arrestation des observateurs', 'R5 · S3', 'Registre des observateurs et protection', 'Enrôlement par lien ou QR code, pseudonyme, photos sans métadonnées, accès coupé à distance.', 'livre', 'id-card'],
+  [S.desinfo, 'font face à la désinformation', 'M1', 'File de modération', 'Rien n’est publié sans vérification ; chaque rejet garde son motif.', 'livre', 'list-checks'],
+  [S.horodatage, 'veulent un horodatage obligatoire et non modifiable', 'M2', 'Coffre des preuves', 'Photos, vocaux et documents scellés par une empreinte et l’heure de réception.', 'cours', 'lock-keyhole'],
+  [S.whatsapp, 'signalent déjà par WhatsApp (et ' + S.sms + ' % par SMS)', 'R1 · R2', 'Passerelles WhatsApp et SMS', 'Les canaux que les observateurs utilisent déjà deviennent des signalements structurés.', 'prendre', 'message-circle'],
+  [S.carteDirect, 'veulent voir les incidents sur une carte en temps réel', 'D1 · D2', 'Cartes publique et interne', 'Le public voit les faits vérifiés ; l’équipe voit tout, en direct.', 'prendre', 'map']
+];
+document.getElementById('liens').innerHTML = liens.map(([p, besoin, code, nom, desc, e, i]) =>
+  `<div class="lien"><div class="b"><b>${p} %</b><span>${esc(besoin)}</span></div><div class="fl" aria-hidden="true"></div><div class="o"><h3>${ic(i)}<span class="code">${esc(code)}</span>${esc(nom)}</h3><p>${esc(desc)}</p><span class="etat ${e}">${ETAT[e]}</span></div></div>`).join('');
+
+const familles = [
+  ['Collecte terrain', 'smartphone', 'Signaler depuis n’importe quel téléphone, quel que soit le réseau.', [['C1','wifi-off','Web hors ligne','livre'],['C2','smartphone','Android'],['C3','message-square-text','SMS codé'],['C4','phone-call','Saisie des appels'],['C5','hash','USSD'],['C6','mic','Vocal'],['C7','file-input','Import KoBo/ODK']]],
+  ['Réception multi-canal', 'radio-tower', 'Transformer chaque canal en signalement rattaché à un observateur connu.', [['R1','message-circle','WhatsApp'],['R2','message-square','SMS'],['R3','send','Telegram'],['R4','mail','Email'],['R5','id-card','Registre des observateurs','livre']]],
+  ['Vérification', 'search-check', 'Vérifier, qualifier et tracer chaque décision avant toute publication.', [['M1','list-checks','Modération','livre'],['M2','lock-keyhole','Coffre des preuves','cours'],['M3','gauge','Qualification','cours'],['M4','scroll-text','Journal d’audit'],['M5','copy','Doublons'],['M6','search-check','Veille désinfo']]],
+  ['Diffusion et alertes', 'megaphone', 'Montrer au public ce qui est vérifié, prévenir l’équipe de l’urgent.', [['D1','map','Carte publique'],['D2','map-pinned','Carte interne'],['D3','bell-ring','Alertes'],['D4','newspaper','Rapports'],['D5','database','Données ouvertes']]],
+  ['Analyse et archives', 'chart-no-axes-combined', 'Rapports, plaidoyer, conservation puis effacement après le scrutin.', [['A1','chart-column','Statistiques'],['A2','download','Export'],['A3','layers','Densité'],['A4','archive','Archivage']]],
+  ['Socles transverses', 'layers', 'Identité, sécurité, langues et déploiement, partagés par tous.', [['S1','key-round','Rôles et accès','cours'],['S2','building-2','Multi-organisations'],['S3','shield','Sécurité','livre'],['S4','languages','Langues'],['S5','server','Hébergement'],['S6','landmark','Référentiels'],['S7','book-open-text','Guides','cours']]]
+];
+document.getElementById('familles').innerHTML = familles.map(([t, fi, d, os]) =>
+  `<div class="fam"><h3>${ic(fi)}${esc(t)}</h3><p>${esc(d)}</p><ul class="outils">${os.map(([c, i, n, e]) => `<li class="${e || ''}" title="${esc(e ? ETAT[e] : ETAT.prendre)}">${ic(i)}<span><b>${esc(c)}</b> ${esc(n)}</span></li>`).join('')}</ul></div>`).join('');
+
+const gh = 'https://github.com/AfricTivistes/jokkoondiral';
+const profils = [
+  ['Développeuses et développeurs', 'server', 'Node, React, Android : chaque outil a ses premières tâches et une issue ouverte.', gh + '/issues', 'Voir les issues'],
+  ['Fact-checkeurs', 'search-check', 'Définir les règles de vérification et la nomenclature des incidents.', gh + '/issues/9', 'Donner votre avis'],
+  ['Juristes', 'landmark', 'Durées de conservation, protection des données, gravité des incidents.', gh + '/blob/main/docs/METHODOLOGY.md', 'Lire la méthodologie'],
+  ['Observateurs et coordinations', 'users', 'Tester le parcours sur un vrai téléphone et dire ce qui coince.', gh + '/blob/main/docs/GUIDE_COORDINATION.md', 'Lire le guide'],
+  ['Traductrices et traducteurs', 'languages', 'Porter les écrans en anglais puis dans les langues nationales.', gh + '/blob/main/docs/outils/socles.md', 'Voir l’outil S4']
+];
+document.getElementById('profils').innerHTML = profils.map(([t, i, d, u, l]) =>
+  `<a class="profil" href="${esc(u)}">${ic(i)}<h3>${esc(t)}</h3><p>${esc(d)}</p><span>${esc(l)} →</span></a>`).join('');
+}
+</script>
+</body>
+</html>

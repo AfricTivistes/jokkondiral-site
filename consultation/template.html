@@ -1,0 +1,588 @@
+<title>Consultation Jokkoondiral</title>
+<style>
+/* Charte graphique Jokkondiral : Vert Nuit #1B5E40 · Vert Moyen #2E7D52 · Vert Vif #3DAA77 · Vert Pâle #E8F5EE · Noir Savane #0D2218 · Helvetica */
+:root{
+  --nuit:#1B5E40; --moyen:#2E7D52; --vif:#3DAA77; --pale:#E8F5EE; --savane:#0D2218;
+  --ground:#FBFDFC; --surface:#FFFFFF; --sunk:#E8F5EE;
+  --ink:#0D2218; --ink-2:#3E5347; --ink-3:#66796D; --rule:#D5E4DA;
+  --accent:#1B5E40; --fill:#2E7D52; --line:#3DAA77; --accent-soft:#E8F5EE; --hot:#B4531F;
+  --kbar:#1B5E40; --r1:#D4ECDF; --r2:#9FD3B8; --r3:#3DAA77; --r4:#2E7D52; --r5:#1B5E40; --on-deep:#FFFFFF;
+  --band:#1B5E40; --band-ink:#FFFFFF; --band-ink-2:#CFE8DA; --band-rule:rgba(232,245,238,.22); --band-em:#7ED3A7;
+  --t-on:#E8F5EE; --t-part:#3DAA77; --t-off:rgba(232,245,238,.16);
+  --tip-bg:#0D2218; --tip-ink:#E8F5EE;
+  --display:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",system-ui,sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",system-ui,sans-serif;
+  --mono:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0A1711; --surface:#10231A; --sunk:#173026;
+    --ink:#E6F1EA; --ink-2:#A9C2B3; --ink-3:#7F978A; --rule:#233A2E;
+    --accent:#7ED3A7; --fill:#3DAA77; --line:#3DAA77; --accent-soft:#16382A; --hot:#E8955A;
+    --kbar:#3DAA77; --r1:#1B3A2C; --r2:#2A6246; --r3:#2E7D52; --r4:#6FC499; --r5:#C4EBD6; --on-deep:#0D2218;
+    --band:#0F2E20; --band-ink:#F1F8F4; --band-ink-2:#B5D3C2; --band-rule:rgba(232,245,238,.16); --band-em:#7ED3A7;
+    --t-on:#E8F5EE; --t-part:#3DAA77; --t-off:rgba(232,245,238,.12);
+    --tip-bg:#E6F1EA; --tip-ink:#0A1711;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0A1711; --surface:#10231A; --sunk:#173026;
+  --ink:#E6F1EA; --ink-2:#A9C2B3; --ink-3:#7F978A; --rule:#233A2E;
+  --accent:#7ED3A7; --fill:#3DAA77; --line:#3DAA77; --accent-soft:#16382A; --hot:#E8955A;
+  --kbar:#3DAA77; --r1:#1B3A2C; --r2:#2A6246; --r3:#2E7D52; --r4:#6FC499; --r5:#C4EBD6; --on-deep:#0D2218;
+  --band:#0F2E20; --band-ink:#F1F8F4; --band-ink-2:#B5D3C2; --band-rule:rgba(232,245,238,.16); --band-em:#7ED3A7;
+  --t-on:#E8F5EE; --t-part:#3DAA77; --t-off:rgba(232,245,238,.12);
+  --tip-bg:#E6F1EA; --tip-ink:#0A1711;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+p{margin:0}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+/* repère de section de la charte : « | À propos » */
+.kicker{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--line)}
+.kicker::before{content:"";width:3px;height:1.05em;background:var(--kbar);border-radius:1px}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+
+/* ---- barre de filtre ---- */
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-2);font-size:13px}
+.brand .logo{display:block;background:var(--pale);border-radius:8px;padding:5px 10px}
+.brand .logo svg{display:block;height:26px;width:auto}
+.nav{display:flex;gap:2px;flex-wrap:wrap;flex:1}
+.nav a{font-size:13px;color:var(--ink-2);text-decoration:none;padding:4px 9px;border-radius:6px}
+.nav a:hover{background:var(--sunk);color:var(--accent)}
+.filter{display:flex;gap:8px;align-items:center}
+select,input[type=search]{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:7px;padding:6px 10px}
+button{font:inherit;cursor:pointer}
+.reset{font-size:12.5px;border:0;background:var(--accent-soft);color:var(--accent);border-radius:7px;padding:6px 10px;font-weight:600}
+
+/* ---- ouverture : bandeau Vert Nuit ---- */
+.band{background:var(--band);color:var(--band-ink)}
+header.hero{padding-block:52px 34px}
+.hero .kicker{color:var(--band-ink-2);font-weight:600;font-size:13.5px}
+.hero .kicker::before{background:var(--vif)}
+.hero h1{margin-top:14px;font-size:clamp(32px,5.6vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.02em;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--band-em)}
+.hero .lede{margin-top:18px;max-width:62ch;color:var(--band-ink-2);font-size:16.5px}
+.tally{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:4px;max-width:760px}
+.tally i{display:block;aspect-ratio:1;border-radius:50%;background:var(--t-off);max-width:100%}
+.tally i.on{background:var(--t-on)}
+.tally i.part{background:var(--t-part)}
+.tally-key{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--band-ink-2)}
+.tally-key b{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.kpis{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--band-rule)}
+.kpi{padding:16px 16px 4px 0}
+.kpi + .kpi{padding-left:16px;border-left:1px solid var(--band-rule)}
+.kpi .n{font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .l{margin-top:6px;font-size:13px;color:var(--band-ink-2)}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi:nth-child(3){padding-left:0;border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--band-rule)}}
+
+/* ---- sections ---- */
+section{padding-block:48px;border-top:1px solid var(--rule)}
+.band + section{border-top:0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:28px;max-width:70ch}
+.sec-head h2{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.015em;line-height:1.1;color:var(--accent)}
+.sec-head p{color:var(--ink-2)}
+.grid{display:grid;gap:36px 48px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.grid,.grid.three{grid-template-columns:minmax(0,1fr)}}
+.fig h3{font-family:var(--body);font-size:14.5px;font-weight:700;margin-bottom:4px}
+.fig .q{font-size:12.5px;color:var(--ink-3);margin-bottom:14px}
+
+/* barres horizontales */
+.hb{display:grid;gap:9px}
+.hb .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:baseline}
+.hb .lab{font-size:13.5px}
+.hb .val{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hb .track{grid-column:1/-1;height:10px;background:var(--sunk);border-radius:0 5px 5px 0}
+.hb .fill{height:100%;background:var(--fill);border-radius:0 5px 5px 0;min-width:2px}
+.hb .row:hover .fill{background:var(--line)}
+
+/* barre empilée ordinale */
+.stack{display:flex;gap:2px;height:30px;border-radius:0 5px 5px 0;overflow:hidden}
+.stack div{height:100%;min-width:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stack div.dk{color:var(--on-deep)}
+.legend{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .mono{color:var(--ink);font-weight:600}
+
+/* chronologie */
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--ink-3);font-variant-numeric:tabular-nums}
+.chart .ann{fill:var(--ink-2);font-weight:600}
+
+/* pays */
+.countries{display:grid;gap:6px}
+.country{display:grid;grid-template-columns:150px minmax(0,1fr) 28px;gap:12px;align-items:center;background:none;border:0;padding:4px 6px;margin-inline:-6px;border-radius:6px;text-align:left;color:var(--ink)}
+.country:hover{background:var(--sunk)}
+.country.sel{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--line)}
+.country .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.country .nm small{color:var(--ink-3);font-size:11px}
+.country .dots{display:flex;gap:4px;flex-wrap:wrap}
+.country .dots i{width:13px;height:13px;border-radius:50%;background:var(--fill)}
+.country .dots i:first-child{background:var(--line)}
+.country .ct{font-size:12px;text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+@media (max-width:480px){.country{grid-template-columns:110px minmax(0,1fr) 22px}}
+
+/* priorités */
+.prio{display:grid;gap:0}
+.prio .ph,.prio .pr{display:grid;grid-template-columns:minmax(150px,1.3fr) minmax(120px,2fr) 52px 130px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.prio .ph{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding-top:0}
+.prio .pr .nm{font-size:14px}
+.prio .stack{height:16px}
+.prio .avg{font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;color:var(--accent)}
+.nn{display:flex;gap:2px;flex-wrap:nowrap;align-items:center}
+.nn i{width:6px;height:14px;border-radius:1px;background:var(--hot)}
+.nn span{font-size:12px;color:var(--ink-2);margin-left:6px;font-variant-numeric:tabular-nums}
+.prio-wrap{overflow-x:auto}
+.prio{min-width:600px}
+
+/* langues */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;gap:7px;align-items:baseline;border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:13px}
+.chip .mono{font-size:11.5px;font-weight:700;color:var(--line)}
+
+/* voix du terrain */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.tabs button{border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 13px;font-size:13px}
+.tabs button:hover{border-color:var(--line)}
+.tabs button[aria-pressed="true"]{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+.tabs button .mono{opacity:.75;margin-left:2px}
+.voices{columns:3 300px;column-gap:24px}
+.voice{break-inside:avoid;margin:0 0 22px;padding:0 0 0 16px;border-left:3px solid var(--line)}
+.voice blockquote{margin:0;font-size:14.5px;white-space:pre-line}
+.voice blockquote.clip{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.voice figcaption{margin-top:8px;font-size:12.5px;color:var(--ink-3)}
+.voice figcaption b{color:var(--accent);font-weight:700}
+.more{border:0;background:none;color:var(--accent);padding:4px 0 0;font-size:12.5px;font-weight:600}
+
+/* explorateur */
+.ex-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.ex-tools input{flex:1;min-width:0;max-width:420px}
+.list{border-top:2px solid var(--nuit)}
+details.resp{border-bottom:1px solid var(--rule)}
+details.resp summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 4px}
+details.resp summary::-webkit-details-marker{display:none}
+details.resp summary:hover{background:var(--sunk)}
+details.resp[open] summary .o{color:var(--accent)}
+.resp .o{font-weight:700;font-size:14.5px}
+.resp .m{font-size:12.5px;color:var(--ink-3)}
+.resp .tags{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.02em;border-radius:4px;padding:2px 6px;background:var(--sunk);color:var(--ink-2);white-space:nowrap}
+.tag.hot{background:color-mix(in srgb,var(--hot) 15%,transparent);color:var(--hot)}
+.tag.acc{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 45%,transparent)}
+@media (max-width:560px){details.resp summary{grid-template-columns:minmax(0,1fr)}.resp .tags{justify-content:flex-start}}
+.sheet{padding:6px 4px 26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+@media (max-width:680px){.sheet{grid-template-columns:minmax(0,1fr)}}
+.sheet h4{margin:0 0 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--line);font-weight:700}
+.sheet dl{margin:0;display:grid;grid-template-columns:minmax(110px,40%) minmax(0,1fr);gap:4px 12px;font-size:13px}
+.sheet dt{color:var(--ink-3)}
+.sheet dd{margin:0}
+.sheet .long{grid-column:1/-1}
+.sheet .long p{font-size:13.5px;white-space:pre-line;margin-bottom:10px}
+.sheet .long b{display:block;font-size:12px;color:var(--ink-3);font-weight:600}
+.empty{padding:24px 4px;color:var(--ink-3)}
+
+/* pied : Noir Savane */
+footer{background:var(--savane);color:#B5D3C2;font-size:12.5px;padding-block:40px 56px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:start}
+footer p{max-width:80ch;margin-bottom:8px}
+footer .sign{display:grid;justify-items:end;gap:10px;text-align:right;color:#E8F5EE}
+footer .sign svg{width:54px;height:auto}
+footer .sign .who{font-size:12px;color:#B5D3C2;line-height:1.5}
+footer .sign .tagline{color:#3DAA77;font-weight:700}
+@media (max-width:680px){footer .wrap{grid-template-columns:minmax(0,1fr)}footer .sign{justify-items:start;text-align:left}}
+
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--tip-bg);color:var(--tip-ink);font-size:12.5px;line-height:1.4;padding:7px 10px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .12s}
+#tip.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="jk-icon">
+      <circle cx="63.75" cy="75.89" r="63.11" fill="none" stroke="#2F7E53" stroke-width="1.28" stroke-dasharray="4.97 2.84"></circle>
+      <g stroke="#2F7E53" stroke-width=".85"><line x1="63.75" y1="75.89" x2="63.75" y2="12.77"></line><line x1="63.75" y1="75.89" x2="117.85" y2="44.33"></line><line x1="63.75" y1="75.89" x2="117.85" y2="107.44"></line><line x1="63.75" y1="75.89" x2="63.75" y2="139"></line><line x1="63.75" y1="75.89" x2="9.66" y2="107.44"></line><line x1="63.75" y1="75.89" x2="9.66" y2="44.33"></line></g>
+      <circle cx="63.54" cy="75.89" r="31.56" fill="#1C5F41"></circle>
+      <circle cx="63.75" cy="12.77" r="12.77" fill="#3DAB78"></circle>
+      <g fill="#2F7E53"><circle cx="117.85" cy="44.33" r="9.02"></circle><circle cx="117.85" cy="107.44" r="9.02"></circle><circle cx="63.75" cy="139" r="9.02"></circle><circle cx="9.66" cy="107.44" r="9.02"></circle><circle cx="9.66" cy="44.33" r="9.02"></circle></g>
+      <g fill="#3DAB78" transform="translate(-186.48 -198.61)"><path d="M270.87,265.92a20.12,20.12,0,0,1,.89,2.19,3.57,3.57,0,0,1-.41,2.51,10.61,10.61,0,0,1-2.47,3.17c-1,.9-2,1.76-3.09,2.57a5.59,5.59,0,0,0-2,3,3.91,3.91,0,0,0,.24,2c.22.84.49,1.67.64,2.52a3,3,0,0,1-1.69,3.31c-.44.24-.87.52-1.29.79-.24.15-.21.32,0,.52a2.72,2.72,0,0,1,.76,1.73,2.11,2.11,0,0,1-2,2.23c.11.76-.39,1.21-.84,1.71a4,4,0,0,0-.78,1.18,4,4,0,0,1-2.75,2.31c-.84.25-1.72.4-2.59.58a6,6,0,0,1-1.24.21,2.6,2.6,0,0,1-2.52-2.69.86.86,0,0,0-.2-.57,9.17,9.17,0,0,1-1.87-4.58,3.35,3.35,0,0,0-.74-1.66c-.29-.42-.6-.84-.88-1.28a3.65,3.65,0,0,1-.31-3.26c.18-.52.37-1,.6-1.54a3.11,3.11,0,0,0-.41-3.26,7.11,7.11,0,0,1-1.32-2.47,6.08,6.08,0,0,1-.19-2.58.92.92,0,0,0,0-.4c0-.17-.13-.24-.34-.22a2.23,2.23,0,0,1-2.16-1.06.9.9,0,0,0-1.39-.35,3.87,3.87,0,0,1-2.87.31.87.87,0,0,0-.63.07,3.45,3.45,0,0,1-3.79-.32,11.36,11.36,0,0,1-1.91-1.55c-.92-.94-1.93-1.78-2.89-2.68a.8.8,0,0,1-.19-.46,3.86,3.86,0,0,1,.65-2.12,12,12,0,0,0,.55-1.4.57.57,0,0,0-.22-.62,4.6,4.6,0,0,1-.52-.56,1.84,1.84,0,0,1-.28-2.08,7.9,7.9,0,0,1,3.31-3.62.57.57,0,0,1,.13-.08,1,1,0,0,0,.65-1.09,2.43,2.43,0,0,1,1.29-2.38.87.87,0,0,0,.5-.79,1.48,1.48,0,0,1,1.16-1.35,2,2,0,0,1,1.66.09,1.1,1.1,0,0,0,.95,0c.82-.28,1.62-.6,2.46-.83a18.4,18.4,0,0,1,4.62-.58,2.14,2.14,0,0,1,2.07,2.62c0,.19,0,.27.17.33.52.2,1,.42,1.57.6a7,7,0,0,1,2.2,1.1l.24.13a1.85,1.85,0,0,1,.85-1.26,2.07,2.07,0,0,1,1.75-.17c.95.31,1.89.66,2.84,1a3.42,3.42,0,0,0,1.52.23,5.68,5.68,0,0,1,1,0,1.9,1.9,0,0,1,1.56,1.11,13.28,13.28,0,0,1,1.11,3.27c.28,1.17.6,2.33.92,3.48a2.35,2.35,0,0,0,1,1.36,6.69,6.69,0,0,1,2.21,2.65c.54,1,.48.93,1.57.69a5.12,5.12,0,0,0,2.61-1.41,4.15,4.15,0,0,1,.32-.27A1.87,1.87,0,0,1,270.87,265.92Z"></path><path d="M270.35,281.45a4.88,4.88,0,0,1,.26.82,5.84,5.84,0,0,1-.46,3,7.87,7.87,0,0,0-.54,2.3,3.49,3.49,0,0,1-.56,1.39,1.56,1.56,0,0,1-.76.45.52.52,0,0,1-.43-.19,3.07,3.07,0,0,1-.51-2.78,2.88,2.88,0,0,0,.13-.83,2.46,2.46,0,0,0,0-.54,1.32,1.32,0,0,1,.78-1.49,3.77,3.77,0,0,0,1.89-2,1.33,1.33,0,0,1,.14-.19Z"></path></g>
+    </g>
+  </defs>
+</svg>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Jokkondiral · haut de page">
+      <span class="logo"><svg viewBox="0 0 556.52 148.02" role="img" aria-label="Jokkondiral"><use href="#jk-icon"></use><text x="146.29" y="98.13" fill="#1C5F41" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="63.49" letter-spacing="6.35">Jokko</text><text x="359.69" y="96.9" fill="#3DAB78" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="300" font-size="63.49" letter-spacing="6.35">ndiral</text></svg></span>
+      <span>Consultation</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#rythme">Rythme</a><a href="#pays">Pays</a><a href="#profil">Profil</a><a href="#terrain">Terrain</a><a href="#priorites">Priorités</a><a href="#attentes">Attentes</a><a href="#voix">Voix</a><a href="#reponses">Réponses</a>
+    </nav>
+    <div class="filter">
+      <label class="eyebrow" for="f-pays">Pays</label>
+      <select id="f-pays"></select>
+      <button class="reset" id="f-reset" hidden>Tout afficher</button>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+<div class="band">
+<header class="hero wrap">
+  <p class="kicker" id="h-eyebrow"></p>
+  <h1 id="h-title"></h1>
+  <p class="lede" id="h-lede"></p>
+  <div class="tally" id="h-tally" aria-hidden="true"></div>
+  <div class="tally-key"><span><b style="background:var(--t-on)"></b>Hors-ligne critique</span><span><b style="background:var(--t-part)"></b>Secondaire</span><span><b style="background:var(--t-off)"></b>Non / ne sait pas</span><span>1 point = 1 organisation</span></div>
+  <div class="kpis" id="h-kpis"></div>
+</header>
+</div>
+
+<section id="rythme"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Collecte</p><h2>Le rythme des réponses</h2><p id="t-note"></p></div>
+  <div class="chart" id="c-time"></div>
+</div></section>
+
+<section id="pays"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Section 1 · Organisation</p><h2>D’où viennent les réponses</h2><p>Cliquez sur un pays pour filtrer toute la page.</p></div>
+  <div class="grid">
+    <div class="countries" id="c-pays"></div>
+    <div class="fig"><h3>Type d’organisation</h3><p class="q">Plusieurs choix possibles · % des organisations</p><div id="c-type"></div></div>
+  </div>
+</div></section>
+
+<section id="profil"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Section 2 · Expérience</p><h2>Qui sont ces organisations</h2></div>
+  <div class="grid three">
+    <div class="fig"><h3>Expérience en observation</h3><p class="q">Années de pratique</p><div id="c-exp"></div></div>
+    <div class="fig"><h3>Réseau d’observateurs</h3><p class="q">Nombre d’observateurs mobilisés</p><div id="c-obs"></div></div>
+    <div class="fig"><h3>Maturité numérique</h3><p class="q">Auto-évaluation, de 1 à 5</p><div id="c-mat"></div></div>
+  </div>
+  <div class="grid" style="margin-top:40px">
+    <div class="fig"><h3>Outils utilisés aujourd’hui</h3><p class="q">Usage principal ou occasionnel</p><div id="c-outils"></div></div>
+    <div class="fig"><h3>Langues du terrain</h3><p class="q">Langues citées pour les observateurs</p><div class="chips" id="c-lang"></div></div>
+  </div>
+</div></section>
+
+<section id="terrain"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Sections 3 à 7 · Conditions de terrain</p><h2>Les conditions réelles d’observation</h2><p>Connexion instable, appareils modestes, menaces fréquentes : le cadre dans lequel l’outil devra fonctionner.</p></div>
+  <div class="grid">
+    <div class="fig"><h3>Qualité de connexion</h3><p class="q">Dans les zones d’observation</p><div id="c-cnx"></div></div>
+    <div class="fig"><h3>Mode hors-ligne</h3><p class="q">Besoin de saisie sans connexion</p><div id="c-off"></div></div>
+    <div class="fig"><h3>Canaux de signalement</h3><p class="q">Plusieurs choix · % des organisations</p><div id="c-canaux"></div></div>
+    <div class="fig"><h3>Menaces rencontrées</h3><p class="q">Plusieurs choix · % des organisations</p><div id="c-menaces"></div></div>
+    <div class="fig"><h3>Appareils des observateurs</h3><p class="q">Plusieurs choix · % des organisations</p><div id="c-app"></div></div>
+    <div class="fig"><h3>Types de preuves</h3><p class="q">Plusieurs choix · % des organisations</p><div id="c-preuves"></div></div>
+    <div class="fig"><h3>Précision géographique</h3><p class="q">Niveau de localisation attendu</p><div id="c-geo"></div></div>
+    <div class="fig"><h3>Alertes pour les coordinateurs</h3><p class="q">Plusieurs choix · % des organisations</p><div id="c-alertes"></div></div>
+  </div>
+</div></section>
+
+<section id="priorites"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Section 8 · Priorités</p><h2>Les fonctionnalités attendues</h2><p>Chaque organisation a noté 16 fonctionnalités de 1 (accessoire) à 5 (essentiel), et coché celles qu’elle juge non négociables. Classement par note moyenne.</p></div>
+  <div class="prio-wrap"><div class="prio" id="c-prio"></div></div>
+  <div class="legend" id="prio-legend"></div>
+</div></section>
+
+<section id="attentes"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Sections 9 à 11 · Sécurité, hébergement, calendrier</p><h2>Contraintes et calendrier</h2></div>
+  <div class="grid">
+    <div class="fig"><h3>Contrôle des données</h3><p class="q">Importance de l’auto-hébergement</p><div id="c-ctrl"></div></div>
+    <div class="fig"><h3>Capacité d’hébergement</h3><p class="q">Peut héberger l’outil</p><div id="c-host"></div></div>
+    <div class="fig"><h3>Budget serveur maximum</h3><p class="q">Coût mensuel acceptable</p><div id="c-cout"></div></div>
+    <div class="fig"><h3>Besoin de l’outil</h3><p class="q">Échéance souhaitée</p><div id="c-ech"></div></div>
+    <div class="fig"><h3>Participation au tech camp</h3><p class="q">Disponibilité</p><div id="c-camp"></div></div>
+    <div class="fig"><h3>Importance de la légèreté</h3><p class="q">Application peu gourmande, de 1 à 5</p><div id="c-leg"></div></div>
+  </div>
+</div></section>
+
+<section id="voix"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Réponses libres</p><h2>Paroles de terrain</h2><p>Les mots des organisations, sans reformulation.</p></div>
+  <div class="tabs" id="v-tabs" role="group" aria-label="Thème"></div>
+  <div class="voices" id="v-list"></div>
+</div></section>
+
+<section id="reponses"><div class="wrap">
+  <div class="sec-head"><p class="kicker">Détail</p><h2>Toutes les réponses</h2><p>Ouvrez une ligne pour lire la fiche complète.</p></div>
+  <div class="ex-tools">
+    <label class="eyebrow" for="ex-q" hidden>Rechercher</label>
+    <input type="search" id="ex-q" placeholder="Rechercher une organisation, un mot…">
+    <select id="ex-sort" aria-label="Trier"><option value="date">Plus récentes</option><option value="org">Organisation A→Z</option><option value="pays">Pays</option></select>
+  </div>
+  <p class="eyebrow" id="ex-count" style="margin-bottom:10px"></p>
+  <div class="list" id="ex-list"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div id="foot"></div><div class="sign"><svg viewBox="0 0 127.5 152" role="img" aria-label="Icône Jokkondiral"><use href="#jk-icon"></use></svg><div class="who"><span class="tagline">#Tech4Good · #JokkoNdiral</span><br>Projet mis en œuvre par AfricTivistes<br>avec AHEAD Africa et Digitalise Youth</div></div></div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function(){
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const ALL = DATA.reponses, M = DATA.meta, L = M.labels;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (n,t) => t ? Math.round(n*100/t) : 0;
+const RAMP = ['var(--r1)','var(--r2)','var(--r3)','var(--r4)','var(--r5)'];
+const DARKTXT = [false,false,false,true,true];
+const MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const fmtDate = s => { const [y,m,d] = s.split('-'); return `${+d} ${MOIS[+m-1]}`; };
+const fmtDateY = s => fmtDate(s) + ' ' + s.slice(0,4);
+let state = { pays:'all', theme:'outil_ideal', q:'', sort:'date' };
+try { const t = localStorage.getItem('jk-theme'); if (t) state.theme = t; } catch(e){}
+
+/* ---- infobulle ---- */
+const tip = $('tip');
+document.addEventListener('pointermove', e => {
+  const t = e.target.closest && e.target.closest('[data-tip]');
+  if (!t) { tip.classList.remove('show'); return; }
+  tip.innerHTML = t.getAttribute('data-tip');
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 14;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  tip.classList.add('show');
+});
+document.addEventListener('scroll', () => tip.classList.remove('show'), {passive:true});
+
+/* ---- agrégats ---- */
+function countSingle(rows, f, order){
+  const c = new Map(order.map(k => [k,0]));
+  rows.forEach(r => { if (r[f] != null) c.set(r[f], (c.get(r[f])||0)+1); });
+  return [...c.entries()];
+}
+function countMulti(rows, f){
+  const c = new Map();
+  rows.forEach(r => (r[f]||[]).forEach(v => c.set(v,(c.get(v)||0)+1)));
+  return [...c.entries()].sort((a,b) => b[1]-a[1]);
+}
+const ord = f => Object.values(L[f]);
+
+function hbars(el, entries, total, opt={}){
+  const max = opt.max ?? Math.max(1, ...entries.map(e => e[1]));
+  el.innerHTML = '<div class="hb">' + entries.map(([k,n]) =>
+    `<div class="row" data-tip="<b>${esc(k)}</b><br>${n} organisation${n>1?'s':''} sur ${total} · ${pct(n,total)} %">
+      <span class="lab">${esc(k)}</span><span class="val">${n} · ${pct(n,total)} %</span>
+      <div class="track"><div class="fill" style="width:${n*100/max}%"></div></div></div>`).join('') + '</div>';
+}
+function stack(el, entries, total, opt={}){
+  const tot = entries.reduce((s,e) => s+e[1], 0) || 1;
+  const n = entries.length;
+  const idx = i => opt.ramp ? opt.ramp[i] : Math.round(i*(4/(Math.max(1,n-1))));
+  const seg = entries.map(([k,v],i) => v ? `<div style="flex:${v};background:${RAMP[idx(i)]}" class="${DARKTXT[idx(i)]?'dk':''}" data-tip="<b>${esc(k)}</b><br>${v} sur ${tot} · ${pct(v,tot)} %">${pct(v,tot)>=9?pct(v,tot)+'%':''}</div>` : '').join('');
+  const leg = entries.map(([k,v],i) => `<span><b style="background:${RAMP[idx(i)]}"></b>${esc(k)} <span class="mono">${v}</span></span>`).join('');
+  el.innerHTML = `<div class="stack" role="img" aria-label="${esc(entries.map(e=>e[0]+' '+e[1]).join(', '))}">${seg}</div><div class="legend">${leg}</div>`;
+}
+
+/* ---- ouverture ---- */
+function renderHero(rows){
+  const n = rows.length;
+  const pays = new Set(rows.map(r => r.pays).filter(p => p !== 'Non renseigné'));
+  const crit = rows.filter(r => r.mode_offline === 'Critique').length;
+  const sec = rows.filter(r => r.mode_offline === 'Secondaire').length;
+  const soon = rows.filter(r => r.echeance_outil === '< 3 mois' || r.echeance_outil === '< 6 mois').length;
+  const dakar = rows.filter(r => r.dispo_tech_camp === 'Présentiel Dakar' || r.dispo_tech_camp === 'Les deux').length;
+  const scope = state.pays === 'all' ? `${n} organisations · ${pays.size} pays` : `${state.pays} · ${n} organisation${n>1?'s':''}`;
+  $('h-eyebrow').textContent = `Consultation des OSC d’observation électorale · ${scope}`;
+  $('h-title').innerHTML = n ? `<em>${crit} sur ${n}</em> ont besoin d’un outil qui marche sans internet.` : 'Aucune réponse';
+  $('h-lede').textContent = `Synthèse des réponses au questionnaire Jokkoondiral, reçues entre le ${fmtDateY(rows[0]?.date||ALL[0].date)} et le ${fmtDateY(rows[rows.length-1]?.date||ALL[ALL.length-1].date)}. Les organisations y décrivent leurs outils, leurs conditions de terrain et les fonctionnalités qu’elles attendent d’une plateforme commune de signalement.`;
+  const sorted = [...rows].sort((a,b) => (b.mode_offline==='Critique') - (a.mode_offline==='Critique') || (b.mode_offline==='Secondaire') - (a.mode_offline==='Secondaire'));
+  $('h-tally').innerHTML = sorted.map(r => `<i class="${r.mode_offline==='Critique'?'on':r.mode_offline==='Secondaire'?'part':''}" data-tip="<b>${esc(r.org)}</b><br>${esc(r.pays)} · hors-ligne : ${esc(r.mode_offline||'—')}"></i>`).join('');
+  $('h-tally').removeAttribute('aria-hidden');
+  $('h-kpis').innerHTML = [
+    [n, 'organisations ont répondu'],
+    [pays.size, pays.size>1?'pays représentés':'pays'],
+    [pct(soon,n)+' %', 'veulent l’outil dans les 6 mois'],
+    [dakar, 'prêtes à venir au tech camp de Dakar'],
+  ].map(([v,l]) => `<div class="kpi"><div class="n">${v}</div><div class="l">${l}</div></div>`).join('');
+}
+
+/* ---- chronologie ---- */
+function renderTime(rows){
+  const el = $('c-time');
+  if (!rows.length) { el.innerHTML = '<p class="empty">Aucune réponse.</p>'; return; }
+  const day = s => Date.UTC(+s.slice(0,4), +s.slice(5,7)-1, +s.slice(8,10));
+  const start = day(ALL[0].date) - 86400000, end = day(M.extrait);
+  const days = Math.round((end-start)/86400000);
+  const byDay = new Map(); rows.forEach(r => byDay.set(r.date, (byDay.get(r.date)||0)+1));
+  const W = 1000, H = 260, pl = 36, pr = 16, pt = 28, pb = 30;
+  const x = t => pl + (t-start)/(end-start)*(W-pl-pr);
+  const tot = rows.length, ymax = Math.max(5, Math.ceil(tot/10)*10);
+  const y = v => pt + (1 - v/ymax)*(H-pt-pb);
+  let cum = 0, pts = [[x(start), y(0)]], hits = '', bars = '';
+  const bw = Math.max(2, (W-pl-pr)/days - 2);
+  let peak = null;
+  for (let i=0;i<=days;i++){
+    const t = start + i*86400000, ds = new Date(t).toISOString().slice(0,10), v = byDay.get(ds)||0;
+    if (v){ pts.push([x(t), y(cum)]); cum += v; pts.push([x(t), y(cum)]);
+      if (!peak || v > peak.v) peak = {t, v, ds};
+      bars += `<rect x="${x(t)-bw/2}" y="${H-pb - v*6}" width="${bw}" height="${v*6}" rx="1.5" fill="var(--r2)"></rect>`; }
+    hits += `<rect x="${x(t)-(W-pl-pr)/days/2}" y="${pt}" width="${(W-pl-pr)/days}" height="${H-pt-pb}" fill="transparent" data-tip="<b>${fmtDate(ds)}</b><br>${v} réponse${v>1?'s':''} · cumul ${cum}"></rect>`;
+  }
+  pts.push([x(end), y(cum)]);
+  const line = pts.map((p,i) => (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area = line + ` L${x(end)} ${y(0)} L${x(start)} ${y(0)} Z`;
+  let grid = '';
+  const step = ymax <= 10 ? 2 : ymax / 5;
+  for (let v=0; v<=ymax; v+=step) grid += `<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="1"></line><text x="${pl-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  let ticks = '';
+  const d0 = new Date(start);
+  for (let m = d0.getUTCMonth()+1; ; m++){
+    const t = Date.UTC(d0.getUTCFullYear(), m, 1); if (t > end) break;
+    ticks += `<line x1="${x(t)}" x2="${x(t)}" y1="${H-pb}" y2="${H-pb+5}" stroke="var(--ink-3)"></line><text x="${x(t)+4}" y="${H-pb+18}">1er ${MOIS[new Date(t).getUTCMonth()]}</text>`;
+  }
+  const ann = peak ? `<text class="ann" x="${x(peak.t)+8}" y="${H-pb-peak.v*6-6}">${peak.v} le ${fmtDate(peak.ds)}</text>` : '';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumul des réponses : ${tot}">
+    ${grid}
+    <path d="${area}" fill="var(--line)" fill-opacity=".12"></path>
+    ${bars}
+    <path d="${line}" fill="none" stroke="var(--fill)" stroke-width="2.4" stroke-linejoin="round"></path>
+    <circle cx="${x(end)}" cy="${y(cum)}" r="5.5" fill="var(--line)" stroke="var(--ground)" stroke-width="2"></circle>
+    <text class="ann" x="${x(end)-10}" y="${y(cum)-12}" text-anchor="end">${cum} au ${fmtDate(M.extrait)}</text>
+    ${ann}
+    <line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--ink-3)"></line>
+    ${ticks}${hits}
+  </svg>`;
+  $('t-note').textContent = peak ? `Ligne : total cumulé. Barres : réponses par jour. Le pic du ${fmtDate(peak.ds)} (${peak.v} réponses) suit la diffusion du questionnaire dans les réseaux partenaires.` : '';
+}
+
+/* ---- pays ---- */
+function renderPays(){
+  const c = new Map(); ALL.forEach(r => c.set(r.pays,(c.get(r.pays)||0)+1));
+  const ded = new Set(ALL.filter(r => r.pays_deduit).map(r => r.pays));
+  const e = [...c.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],'fr'));
+  $('c-pays').innerHTML = e.map(([p,n]) => `<button class="country ${state.pays===p?'sel':''}" data-p="${esc(p)}" aria-pressed="${state.pays===p}">
+    <span class="nm">${esc(p)}${ded.has(p)?' <small>*</small>':''}</span><span class="dots">${'<i></i>'.repeat(n)}</span><span class="ct">${n}</span></button>`).join('');
+  $('c-pays').querySelectorAll('.country').forEach(b => b.onclick = () => setPays(state.pays === b.dataset.p ? 'all' : b.dataset.p));
+  const sel = $('f-pays');
+  sel.innerHTML = `<option value="all">Tous (${ALL.length})</option>` + e.map(([p,n]) => `<option value="${esc(p)}">${esc(p)} (${n})</option>`).join('');
+  sel.value = state.pays;
+}
+function setPays(p){ state.pays = p; render(); if (p !== 'all') document.getElementById('h-title').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto':'smooth', block:'center'}); }
+
+/* ---- priorités ---- */
+function renderPrio(rows){
+  const F = M.fonctionnalites, stats = {};
+  Object.keys(F).forEach(k => stats[k] = {notes:[0,0,0,0,0], nn:0, sum:0, n:0});
+  rows.forEach(r => r.prio.forEach(p => { const s = stats[p.f]; if (!s) return;
+    if (p.note){ s.notes[p.note-1]++; s.sum += p.note; s.n++; } if (p.nn) s.nn++; }));
+  const list = Object.entries(stats).map(([k,s]) => ({k, name:F[k], avg: s.n ? s.sum/s.n : 0, ...s})).sort((a,b) => b.avg-a.avg || b.nn-a.nn);
+  const labels = ['1 · accessoire','2','3','4','5 · essentiel'];
+  $('c-prio').innerHTML = `<div class="ph"><span>Fonctionnalité</span><span>Répartition des notes</span><span style="text-align:right">Moy.</span><span>Non négociable</span></div>` +
+    list.map(s => `<div class="pr"><span class="nm">${esc(s.name)}</span>
+      <div class="stack">${s.notes.map((v,i) => v ? `<div style="flex:${v};background:${RAMP[i]}" data-tip="<b>${esc(s.name)}</b><br>Note ${i+1} : ${v} organisation${v>1?'s':''}"></div>` : '').join('')}</div>
+      <span class="avg" data-tip="${s.n} organisations ont noté">${s.avg ? s.avg.toFixed(2).replace('.',',') : '—'}</span>
+      <span class="nn" data-tip="<b>${s.nn}</b> organisation${s.nn>1?'s':''} la jugent non négociable">${'<i></i>'.repeat(s.nn)}<span>${s.nn}</span></span></div>`).join('');
+  $('prio-legend').innerHTML = labels.map((l,i) => `<span><b style="background:${RAMP[i]}"></b>${l}</span>`).join('') + `<span><b style="background:var(--hot);width:6px"></b>1 trait = 1 organisation « non négociable »</span>`;
+}
+
+/* ---- outils & langues ---- */
+function renderOutils(rows){
+  const c = new Map();
+  rows.forEach(r => r.outils.forEach(o => { if (o.usage === 'jamais' || !o.usage) return; const e = c.get(o.outil) || {p:0,o:0}; o.usage==='principal'?e.p++:e.o++; c.set(o.outil,e); }));
+  const list = [...c.entries()].filter(([k]) => k !== 'Aucun').sort((a,b) => (b[1].p+b[1].o)-(a[1].p+a[1].o));
+  const n = rows.length, max = Math.max(1,...list.map(([,e]) => e.p+e.o));
+  $('c-outils').innerHTML = list.length ? '<div class="hb">' + list.map(([k,e]) => `<div class="row"><span class="lab">${esc(k)}</span><span class="val">${e.p+e.o} · ${pct(e.p+e.o,n)} %</span>
+    <div class="track" style="display:flex;gap:2px;background:none"><div class="fill" style="width:${e.p*100/max}%;border-radius:0" data-tip="<b>${esc(k)}</b><br>Usage principal : ${e.p}"></div><div class="fill" style="width:${e.o*100/max}%;background:var(--r2)" data-tip="<b>${esc(k)}</b><br>Usage occasionnel : ${e.o}"></div></div></div>`).join('') +
+    '</div><div class="legend"><span><b style="background:var(--fill)"></b>Principal</span><span><b style="background:var(--r2)"></b>Occasionnel</span></div>' : '<p class="empty">Non renseigné.</p>';
+  const lc = new Map(); rows.forEach(r => r.langues.forEach(l => lc.set(l,(lc.get(l)||0)+1)));
+  const ll = [...lc.entries()].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0],'fr'));
+  $('c-lang').innerHTML = ll.length ? ll.map(([l,v]) => `<span class="chip">${esc(l)}<span class="mono">${v}</span></span>`).join('') : '<p class="empty">Non renseigné.</p>';
+}
+
+/* ---- voix ---- */
+const THEMES = [
+  ['outil_ideal','Outil idéal'], ['besoins_critiques','Besoins critiques'], ['problemes_top3','Problèmes actuels'],
+  ['contraintes_nationales','Contraintes nationales'], ['besoins_cybersecurite','Cybersécurité'], ['prochain_scrutin','Prochains scrutins'], ['remarques','Remarques'],
+];
+function renderVoices(rows){
+  $('v-tabs').innerHTML = THEMES.map(([k,l]) => { const n = rows.filter(r => r[k] && r[k].length > 3).length;
+    return `<button data-k="${k}" aria-pressed="${state.theme===k}">${l} <span class="mono">${n}</span></button>`; }).join('');
+  $('v-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { state.theme = b.dataset.k; try{localStorage.setItem('jk-theme', state.theme)}catch(e){} renderVoices(filtered()); });
+  const list = rows.filter(r => r[state.theme] && r[state.theme].length > 3).sort((a,b) => b[state.theme].length - a[state.theme].length);
+  $('v-list').innerHTML = list.length ? list.map(r => { const t = r[state.theme], long = t.length > 420;
+    return `<figure class="voice"><blockquote class="${long?'clip':''}">${esc(t)}</blockquote>${long?'<button class="more">Lire la suite</button>':''}<figcaption><b>${esc(r.org)}</b> · ${esc(r.pays)}</figcaption></figure>`; }).join('') : '<p class="empty">Aucune réponse sur ce thème.</p>';
+  $('v-list').querySelectorAll('.more').forEach(b => b.onclick = () => { const q = b.previousElementSibling; const open = q.classList.toggle('clip'); b.textContent = open ? 'Lire la suite' : 'Réduire'; });
+}
+
+/* ---- explorateur ---- */
+function sheet(r){
+  const dl = pairs => '<dl>' + pairs.filter(p => p[1] != null && p[1] !== '' && !(Array.isArray(p[1]) && !p[1].length)).map(([k,v]) => `<dt>${k}</dt><dd>${esc(Array.isArray(v)?v.join(', '):v)}</dd>`).join('') + '</dl>';
+  const F = M.fonctionnalites;
+  const prio = r.prio.filter(p => p.note || p.nn).sort((a,b) => (b.note||0)-(a.note||0));
+  const longs = THEMES.filter(([k]) => r[k]).map(([k,l]) => `<p><b>${l}</b>${esc(r[k])}</p>`).join('');
+  return `<div class="sheet">
+    <div><h4>Organisation</h4>${dl([['Pays', r.pays + (r.pays_deduit?' (déduit)':'')],['Type', r.type_org],['Rôle du répondant', r.role],['Expérience', r.experience_annees],['Observateurs', r.nb_observateurs],['Maturité numérique', r.niveau_maturite_num ? r.niveau_maturite_num+' / 5' : null],['Outils actuels', r.outils.filter(o=>o.usage&&o.usage!=='jamais').map(o => o.outil+' ('+o.usage+')')],['Langues', r.langues]])}</div>
+    <div><h4>Terrain</h4>${dl([['Connexion', r.qualite_connexion],['Hors-ligne', r.mode_offline],['Appareils', r.appareils],['Canaux', r.canaux_signalement],['Fréquence', r.frequence_signalement],['Preuves', r.types_preuves],['Horodatage', r.horodatage],['Géolocalisation', r.geo_type],['Niveau géo', r.niveau_geo],['Cartes', r.visualisations_carto]])}</div>
+    <div><h4>Alertes et sécurité</h4>${dl([['Alertes', r.types_alertes],['Déclencheurs', r.evenements_alertes],['Coordinateurs sur', r.canal_coordinateurs],['Menaces', r.menaces],['Contrôle des données', r.priorite_controle],['Hébergement', r.capacite_hebergement],['Budget serveur', r.cout_serveur_max],['Légèreté', r.importance_legerete ? r.importance_legerete+' / 5' : null]])}</div>
+    <div><h4>Calendrier et priorités</h4>${dl([['Échéance', r.echeance_outil],['Tech camp', r.dispo_tech_camp],['Non négociables', prio.filter(p=>p.nn).map(p => F[p.f])],['Notées 5 / 5', prio.filter(p=>p.note===5).map(p => F[p.f])]])}</div>
+    ${longs ? `<div class="long"><h4>Réponses libres</h4>${longs}</div>` : ''}
+  </div>`;
+}
+function renderList(rows){
+  const q = state.q.trim().toLowerCase();
+  let list = rows.filter(r => !q || JSON.stringify(r).toLowerCase().includes(q));
+  if (state.sort === 'org') list.sort((a,b) => a.org.localeCompare(b.org,'fr'));
+  else if (state.sort === 'pays') list.sort((a,b) => a.pays.localeCompare(b.pays,'fr') || a.org.localeCompare(b.org,'fr'));
+  else list.sort((a,b) => b.date.localeCompare(a.date) || b.id-a.id);
+  $('ex-count').textContent = `${list.length} réponse${list.length>1?'s':''}${q?` contenant « ${state.q.trim()} »`:''}`;
+  $('ex-list').innerHTML = list.length ? list.map(r => `<details class="resp" data-id="${r.id}"><summary>
+      <div><div class="o">${esc(r.org||'Organisation non renseignée')}</div><div class="m">${esc(r.pays)} · ${fmtDateY(r.date)}${r.type_org.length?' · '+esc(r.type_org.join(', ')):''}</div></div>
+      <div class="tags">${r.mode_offline==='Critique'?'<span class="tag hot">hors-ligne critique</span>':''}${r.echeance_outil==='< 3 mois'?'<span class="tag acc">outil sous 3 mois</span>':''}${r.qualite_connexion?`<span class="tag">${esc(r.qualite_connexion)}</span>`:''}</div>
+    </summary></details>`).join('') : '<p class="empty">Aucune réponse ne correspond. Essayez un autre mot ou retirez le filtre pays.</p>';
+  $('ex-list').querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => {
+    if (d.open && !d.querySelector('.sheet')) d.insertAdjacentHTML('beforeend', sheet(ALL.find(r => r.id == d.dataset.id)));
+  }));
+}
+
+function filtered(){ return state.pays === 'all' ? ALL : ALL.filter(r => r.pays === state.pays); }
+function render(){
+  const rows = filtered(), n = rows.length;
+  $('f-reset').hidden = state.pays === 'all';
+  renderHero(rows); renderTime(rows); renderPays();
+  hbars($('c-type'), countMulti(rows,'type_org'), n);
+  stack($('c-exp'), countSingle(rows,'experience_annees', ord('experience_annees')), n);
+  stack($('c-obs'), countSingle(rows,'nb_observateurs', ord('nb_observateurs')), n);
+  stack($('c-mat'), countSingle(rows,'niveau_maturite_num',[1,2,3,4,5]).map(([k,v]) => [k+' / 5', v]), n);
+  renderOutils(rows);
+  stack($('c-cnx'), countSingle(rows,'qualite_connexion', ord('qualite_connexion')), n, {ramp:[1,2,3,4]});
+  stack($('c-off'), countSingle(rows,'mode_offline',['Critique','Secondaire','Non','Ne sait pas']), n, {ramp:[4,2,1,0]});
+  hbars($('c-canaux'), countMulti(rows,'canaux_signalement'), n);
+  hbars($('c-menaces'), countMulti(rows,'menaces'), n);
+  hbars($('c-app'), countMulti(rows,'appareils'), n);
+  hbars($('c-preuves'), countMulti(rows,'types_preuves'), n);
+  hbars($('c-geo'), countSingle(rows,'niveau_geo', ord('niveau_geo')).sort((a,b)=>b[1]-a[1]), n);
+  hbars($('c-alertes'), countMulti(rows,'types_alertes'), n);
+  renderPrio(rows);
+  stack($('c-ctrl'), countSingle(rows,'priorite_controle', ord('priorite_controle')), n, {ramp:[4,2,0]});
+  stack($('c-host'), countSingle(rows,'capacite_hebergement', ord('capacite_hebergement')), n, {ramp:[4,2,1,0]});
+  stack($('c-cout'), countSingle(rows,'cout_serveur_max', ord('cout_serveur_max')), n, {ramp:[4,3,1,0]});
+  stack($('c-ech'), countSingle(rows,'echeance_outil', ord('echeance_outil')), n, {ramp:[4,3,2,0]});
+  hbars($('c-camp'), countSingle(rows,'dispo_tech_camp', ord('dispo_tech_camp')), n);
+  stack($('c-leg'), countSingle(rows,'importance_legerete',[1,2,3,4,5]).map(([k,v]) => [k+' / 5', v]), n);
+  renderVoices(rows); renderList(rows);
+}
+
+$('f-pays').onchange = e => setPays(e.target.value);
+$('f-reset').onclick = () => setPays('all');
+$('ex-q').oninput = e => { state.q = e.target.value; renderList(filtered()); };
+$('ex-sort').onchange = e => { state.sort = e.target.value; renderList(filtered()); };
+
+const ded = ALL.filter(r => r.pays_deduit).length;
+$('foot').innerHTML = `<p>Source : base NocoDB du formulaire Jokkoondiral, extraction du ${fmtDateY(M.extrait)}. ${M.total_brut} réponses enregistrées, dont ${M.tests_exclus} réponses de test écartées : ${ALL.length} réponses analysées.</p>
+  <p>* Pays déduit du nom de l’organisation ou de ses réponses pour ${ded} organisations dont le pays n’a pas été enregistré (liste des pays incomplète dans la base au moment de la saisie). Les coordonnées personnelles des répondants ne sont pas publiées.</p>
+  <p>Questions à choix multiples : les pourcentages sont calculés sur le nombre d’organisations et peuvent dépasser 100 % au total.</p>`;
+render();
+})();
+</script>
