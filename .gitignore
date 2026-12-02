@@ -1,3 +1,6 @@
 dist/
 __pycache__/
 consultation/data.noms.json
+
+# Local Netlify folder
+.netlify
