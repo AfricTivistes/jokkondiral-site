@@ -126,6 +126,46 @@ nav ul a:hover{opacity:1;text-decoration:underline}
 .profil p{font-size:15px;color:#cfe3d7;flex:1}
 .profil span{font-weight:700;color:var(--vif);font-size:15px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.rejoindre{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);margin-top:56px;padding:clamp(22px,4vw,44px);background:rgba(13,34,24,.7);border:1px solid rgba(232,245,238,.2);border-top:6px solid var(--vif);border-radius:10px;scroll-margin-top:84px}
+.rj-t{font-size:clamp(26px,2.6vw,34px)}
+.rj-intro p{margin-top:12px;color:#cfe3d7}
+.formulaire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.formulaire .large{grid-column:1/-1}
+.champ{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;border:0}
+.champ>label,.champ legend{font-size:15px;font-weight:700;color:#e8f5ee;padding:0}
+.champ abbr{color:var(--vif);text-decoration:none}
+.opt{font-weight:400;color:#9fbcae}
+.formulaire input:not([type=radio]):not([type=checkbox]),.formulaire select,.formulaire textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:6px;border:1px solid rgba(232,245,238,.32);background:rgba(232,245,238,.07);color:#fff;font:inherit;font-size:16px}
+.formulaire textarea{resize:vertical;min-height:110px}
+.formulaire select option{color:#0D2218;background:#fff}
+.formulaire ::placeholder{color:#8fae9f}
+.formulaire input:focus-visible,.formulaire select:focus-visible,.formulaire textarea:focus-visible,.formulaire button:focus-visible{outline:3px solid var(--vif);outline-offset:2px;border-color:var(--vif)}
+.formulaire [aria-invalid=true]{border-color:#ffb4a6!important}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.choix label{position:relative;cursor:pointer}
+.choix input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choix span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(232,245,238,.32);font-size:15px;color:#e8f5ee;transition:background .15s,border-color .15s}
+.choix label:hover span{border-color:var(--vif)}
+.choix input:checked+span{background:var(--vif);border-color:var(--vif);color:#06150d;font-weight:700}
+.choix input:focus-visible+span{outline:3px solid var(--vif);outline-offset:2px}
+.champ>label.case{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:400;color:#cfe3d7;cursor:pointer}
+.case input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--vif)}
+.err{font-size:14px;color:#ffb4a6;min-height:0}
+.err:empty{display:none}
+.rj-envoi{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:4px}
+.rj-envoi .btn{cursor:pointer;font:inherit;font-weight:700}
+.rj-envoi .btn[disabled]{opacity:.6;cursor:wait}
+.rj-note{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:#b9d4c4;max-width:46ch}
+.rj-note .ic{font-size:18px;color:var(--vif);margin-top:2px}
+.rj-erreur{padding:12px 16px;border-radius:6px;background:rgba(255,180,166,.12);border:1px solid #ffb4a6;color:#ffd9d1;font-size:15px}
+.rj-merci{grid-column:2;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(8px,2vw,24px) 0;outline:none}
+.rj-merci .ic{font-size:44px;color:var(--vif)}
+.rj-merci p{color:#cfe3d7;max-width:52ch}
+.rj-merci .btn{background:none;color:#e8f5ee;font:inherit;font-weight:700;cursor:pointer}
+.rj-merci[hidden],.rj-erreur[hidden],.formulaire[hidden]{display:none}
+.hors-ecran{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.rejoindre{grid-template-columns:minmax(0,1fr)}.rj-merci{grid-column:1}}
+@media(max-width:600px){.formulaire{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--savane);color:#cfe3d7;font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;padding:48px max(5vw,16px)}
 footer .logo{background:#E8F5EE;border-radius:10px;padding:10px 16px;display:inline-block}
@@ -327,6 +367,88 @@ footer small{display:block;font-size:13px;line-height:1.5;color:#9fbcae}
     <h2 class="mark">Rejoignez la salle de situation</h2>
     <p class="lead">Jokkondiral se construit en commun : chaque outil a sa fiche, ses premières tâches et une issue ouverte. Pas besoin d'être développeur pour compter.</p>
     <div class="profils" id="profils"></div>
+
+    <div class="rejoindre" id="rejoindre">
+      <div class="rj-intro">
+        <h3 class="rj-t">Proposez votre aide</h3>
+        <p>Quelques informations suffisent. Une personne de l'équipe vous recontacte pour vous orienter vers la bonne tâche.</p>
+      </div>
+      <form name="rejoindre-jokkondiral" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="site-web" class="formulaire" id="formulaire" novalidate>
+        <input type="hidden" name="form-name" value="rejoindre-jokkondiral">
+        <p class="hors-ecran" aria-hidden="true"><label>Site web <input name="site-web" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset class="champ large" id="f-profil" aria-describedby="e-profil">
+          <legend>Vous souhaitez aider en tant que… <abbr title="obligatoire">*</abbr></legend>
+          <div class="choix">
+            <label><input type="radio" name="profil" value="Fact-checking" required><span>Fact-checking</span></label>
+            <label><input type="radio" name="profil" value="Juridique"><span>Juridique</span></label>
+            <label><input type="radio" name="profil" value="Observation et coordination"><span>Observation et coordination</span></label>
+            <label><input type="radio" name="profil" value="Traduction"><span>Traduction</span></label>
+            <label><input type="radio" name="profil" value="Communication et plaidoyer"><span>Communication et plaidoyer</span></label>
+            <label><input type="radio" name="profil" value="Développement"><span>Développement</span></label>
+            <label><input type="radio" name="profil" value="Autre"><span>Autre</span></label>
+          </div>
+          <span class="err" id="e-profil"></span>
+        </fieldset>
+
+        <div class="champ">
+          <label for="nom">Nom ou pseudonyme <abbr title="obligatoire">*</abbr></label>
+          <input id="nom" name="nom" autocomplete="name" required maxlength="120" aria-describedby="e-nom">
+          <span class="err" id="e-nom"></span>
+        </div>
+        <div class="champ">
+          <label for="email">Adresse email <abbr title="obligatoire">*</abbr></label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="e-email">
+          <span class="err" id="e-email"></span>
+        </div>
+        <div class="champ">
+          <label for="pays">Pays</label>
+          <input id="pays" name="pays" list="liste-pays" autocomplete="country-name" maxlength="80">
+          <datalist id="liste-pays"></datalist>
+        </div>
+        <div class="champ">
+          <label for="organisation">Organisation <span class="opt">(facultatif)</span></label>
+          <input id="organisation" name="organisation" autocomplete="organization" maxlength="160">
+        </div>
+        <div class="champ">
+          <label for="langues">Langues parlées</label>
+          <input id="langues" name="langues" placeholder="français, wolof, anglais…" maxlength="160">
+        </div>
+        <div class="champ">
+          <label for="disponibilite">Disponibilité</label>
+          <select id="disponibilite" name="disponibilite">
+            <option value="">Choisir…</option>
+            <option>Ponctuelle</option>
+            <option>Quelques heures par mois</option>
+            <option>Pendant un scrutin</option>
+            <option>À discuter</option>
+          </select>
+        </div>
+        <div class="champ large">
+          <label for="message">Comment souhaitez-vous contribuer ?</label>
+          <textarea id="message" name="message" rows="4" maxlength="2000" placeholder="Votre expérience, ce que vous aimeriez faire, une question…"></textarea>
+        </div>
+
+        <div class="champ large">
+          <label class="case"><input type="checkbox" name="consentement" value="oui" required aria-describedby="e-consentement"><span>J'accepte que l'équipe Jokkondiral utilise ces informations uniquement pour me recontacter au sujet de ma contribution. Elles ne sont ni publiées ni partagées, et je peux demander leur suppression à tout moment. <abbr title="obligatoire">*</abbr></span></label>
+          <span class="err" id="e-consentement"></span>
+        </div>
+
+        <div class="large rj-envoi">
+          <button class="btn plein" type="submit">Envoyer ma proposition<svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+          <p class="rj-note"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>Un pseudonyme suffit. Ne décrivez ici ni incident, ni information sensible sur vous ou d'autres personnes.</p>
+        </div>
+        <p class="rj-erreur large" id="rj-erreur" role="alert" hidden></p>
+      </form>
+
+      <div class="rj-merci" id="rj-merci" role="status" tabindex="-1" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-hand-heart"/></svg>
+        <h3>Merci, votre proposition est bien arrivée</h3>
+        <p>Une personne de l'équipe Jokkondiral vous écrit dans les prochains jours pour vous présenter les tâches qui correspondent à votre profil.</p>
+        <button class="btn trait" type="button" id="rj-autre">Envoyer une autre proposition</button>
+      </div>
+    </div>
+
     <div class="cta">
       <a class="btn plein" href="https://github.com/AfricTivistes/jokkoondiral">Voir le dépôt GitHub</a>
       <a class="btn trait" href="https://github.com/AfricTivistes/jokkoondiral/blob/main/docs/CONTRIBUTING.md">Guide de contribution</a>
@@ -380,15 +502,85 @@ document.getElementById('familles').innerHTML = familles.map(([t, fi, d, os]) =>
   `<div class="fam"><h3>${ic(fi)}${esc(t)}</h3><p>${esc(d)}</p><ul class="outils">${os.map(([c, i, n, e]) => `<li class="${e || ''}" title="${esc(e ? ETAT[e] : ETAT.prendre)}">${ic(i)}<span><b>${esc(c)}</b> ${esc(n)}</span></li>`).join('')}</ul></div>`).join('');
 
 const gh = 'https://github.com/AfricTivistes/jokkoondiral';
+// [titre, icône, description, lien GitHub ou null, libellé, valeur du profil dans le formulaire]
 const profils = [
   ['Développeuses et développeurs', 'server', 'Node, React, Android : chaque outil a ses premières tâches et une issue ouverte.', gh + '/issues', 'Voir les issues'],
-  ['Fact-checkeurs', 'search-check', 'Définir les règles de vérification et la nomenclature des incidents.', gh + '/issues/9', 'Donner votre avis'],
-  ['Juristes', 'landmark', 'Durées de conservation, protection des données, gravité des incidents.', gh + '/blob/main/docs/METHODOLOGY.md', 'Lire la méthodologie'],
-  ['Observateurs et coordinations', 'users', 'Tester le parcours sur un vrai téléphone et dire ce qui coince.', gh + '/blob/main/docs/GUIDE_COORDINATION.md', 'Lire le guide'],
-  ['Traductrices et traducteurs', 'languages', 'Porter les écrans en anglais puis dans les langues nationales.', gh + '/blob/main/docs/outils/socles.md', 'Voir l’outil S4']
+  ['Fact-checkeurs', 'search-check', 'Définir les règles de vérification et la nomenclature des incidents.', null, 'Je me propose', 'Fact-checking'],
+  ['Juristes', 'landmark', 'Durées de conservation, protection des données, gravité des incidents.', null, 'Je me propose', 'Juridique'],
+  ['Observateurs et coordinations', 'users', 'Tester le parcours sur un vrai téléphone et dire ce qui coince.', null, 'Je me propose', 'Observation et coordination'],
+  ['Traductrices et traducteurs', 'languages', 'Porter les écrans en anglais puis dans les langues nationales.', null, 'Je me propose', 'Traduction'],
+  ['Communication et plaidoyer', 'megaphone', 'Faire connaître la salle de situation auprès des organisations et des médias.', null, 'Je me propose', 'Communication et plaidoyer']
 ];
-document.getElementById('profils').innerHTML = profils.map(([t, i, d, u, l]) =>
-  `<a class="profil" href="${esc(u)}">${ic(i)}<h3>${esc(t)}</h3><p>${esc(d)}</p><span>${esc(l)} →</span></a>`).join('');
+document.getElementById('profils').innerHTML = profils.map(([t, i, d, u, l, v]) =>
+  `<a class="profil" href="${esc(u || '#rejoindre')}"${v ? ` data-profil="${esc(v)}"` : ''}>${ic(i)}<h3>${esc(t)}</h3><p>${esc(d)}</p><span>${esc(l)} →</span></a>`).join('');
+
+// ---------- formulaire « Proposez votre aide » ----------
+const form = document.getElementById('formulaire');
+const merci = document.getElementById('rj-merci');
+const erreur = document.getElementById('rj-erreur');
+const bouton = form.querySelector('button[type=submit]');
+document.getElementById('liste-pays').innerHTML = S.listePays.map(p => `<option value="${esc(p)}">`).join('');
+
+document.getElementById('profils').addEventListener('click', e => {
+  const a = e.target.closest('a[data-profil]');
+  if (!a) return;
+  const r = [...form.elements.profil].find(x => x.value === a.dataset.profil);
+  if (r) { r.checked = true; verifier('profil'); }
+});
+
+const MSG = {
+  profil: () => form.elements.profil.value ? '' : 'Choisissez la façon dont vous souhaitez aider.',
+  nom: () => form.elements.nom.value.trim() ? '' : 'Indiquez un nom ou un pseudonyme.',
+  email: () => { const v = form.elements.email.value.trim(); return !v ? 'Indiquez une adresse email pour qu’on puisse vous répondre.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Cette adresse email semble incomplète.'; },
+  consentement: () => form.elements.consentement.checked ? '' : 'Cochez cette case pour que l’équipe puisse vous recontacter.'
+};
+const cible = k => k === 'profil' ? document.getElementById('f-profil') : form.elements[k];
+function verifier(k) {
+  const m = MSG[k]();
+  document.getElementById('e-' + k).textContent = m;
+  cible(k).setAttribute('aria-invalid', m ? 'true' : 'false');
+  return !m;
+}
+Object.keys(MSG).forEach(k => form.addEventListener(k === 'profil' || k === 'consentement' ? 'change' : 'input', e => {
+  if (e.target.name === k && cible(k).getAttribute('aria-invalid') === 'true') verifier(k);
+}));
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  erreur.hidden = true;
+  const ko = Object.keys(MSG).filter(k => !verifier(k));
+  if (ko.length) {
+    const premier = ko[0] === 'profil' ? form.elements.profil[0] : form.elements[ko[0]];
+    premier.focus();
+    return;
+  }
+  bouton.disabled = true;
+  bouton.firstChild.textContent = 'Envoi en cours…';
+  try {
+    const rep = await fetch('/', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+      body: new URLSearchParams(new FormData(form)).toString()
+    });
+    if (!rep.ok) throw new Error(rep.status);
+    form.reset();
+    form.hidden = true;
+    merci.hidden = false;
+    merci.focus();
+  } catch {
+    erreur.textContent = 'L’envoi n’a pas abouti, sans doute à cause de la connexion. Vos réponses sont conservées : réessayez dans un instant.';
+    erreur.hidden = false;
+  } finally {
+    bouton.disabled = false;
+    bouton.firstChild.textContent = 'Envoyer ma proposition';
+  }
+});
+
+document.getElementById('rj-autre').addEventListener('click', () => {
+  merci.hidden = true;
+  form.hidden = false;
+  form.elements.profil[0].focus();
+});
 }
 </script>
 </body>

@@ -43,3 +43,12 @@ Certaines réponses décrivent des pressions des autorités. Le dépôt et le si
 - la fonction du répondant est retirée.
 
 `build.py` échoue si un nom d'organisation reste dans la page. Ne publier les noms (`--avec-noms`) qu'avec l'accord des organisations.
+
+## Formulaire « Proposez votre aide »
+
+Section `#contribuer` de la vitrine : formulaire pour les contributeurs non développeurs (fact-checking, juridique, observation, traduction, communication…). Les cartes profils pré-cochent le profil et renvoient vers le formulaire ; la carte développeurs reste liée à GitHub.
+
+- **Réception** : Netlify Forms, formulaire `rejoindre-jokkondiral`, détecté dans `dist/index.html` au déploiement (le `<form>` doit rester écrit en dur dans `vitrine/template.html`, pas généré en JavaScript).
+- **Interface entièrement maison** : envoi en `fetch` avec confirmation et erreurs intégrées à la page, validation en français, anti-spam par champ piège (`site-web`), sans reCAPTCHA. Sans JavaScript, l'envoi redirige vers `/merci/` (page générée par `build.py`).
+- **À activer une fois dans Netlify** : *Forms → Enable form detection*, puis redéployer ; *Forms → Form notifications → Email notification* vers l'adresse de l'équipe.
+- **Données** : stockées par Netlify (États-Unis), 100 envois par mois sur l'offre gratuite. Champs volontairement limités (pseudonyme accepté, aucun incident). Supprimer les envois sur demande depuis *Forms*, et purger régulièrement ceux déjà traités.

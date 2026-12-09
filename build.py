@@ -91,6 +91,45 @@ def vitrine():
     shutil.copytree(ICI / "vitrine" / "img", DIST / "img")
 
 
+MERCI = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci, Jokkondiral</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo-icon.svg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(180deg,#1B5E40,#0D2218);color:#e8f5ee;font:17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:560px;border-top:6px solid #3DAA77;background:rgba(13,34,24,.7);border-radius:10px;padding:clamp(24px,5vw,44px)}
+.logo{display:inline-block;background:#E8F5EE;border-radius:10px;padding:8px 14px}
+.logo img{height:34px;width:auto;display:block}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.1;letter-spacing:-.02em;margin:28px 0 12px}
+p{margin:0 0 26px;color:#cfe3d7}
+a.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#3DAA77;color:#06150d;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #3DAA77;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="../"><img src="../img/logo.svg" alt="Jokkondiral"></a>
+  <h1>Merci, votre proposition est bien arrivée</h1>
+  <p>Une personne de l'équipe Jokkondiral vous écrit dans les prochains jours pour vous présenter les tâches qui correspondent à votre profil.</p>
+  <a class="btn" href="../#contribuer">Retour à la salle de situation</a>
+</main>
+</body>
+</html>
+"""
+
+
+def merci():
+    """Page de confirmation du formulaire « Proposez votre aide » quand JavaScript est désactivé."""
+    (DIST / "merci").mkdir()
+    (DIST / "merci" / "index.html").write_text(MERCI)
+
+
 # ---------- infographie de la consultation ----------
 def anonymiser(data):
     """Remplace le nom de chaque organisation par « Organisation · pays n°k », le retire des textes libres et efface la fonction du répondant."""
@@ -147,4 +186,5 @@ if __name__ == "__main__":
     vitrine()
     if not ARTIFACT:
         consultation()
+        merci()
     print(f"dist/ prêt ({'artifact' if ARTIFACT else 'site'}, organisations {'nommées' if AVEC_NOMS else 'anonymisées'})")
